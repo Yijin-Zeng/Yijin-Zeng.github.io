@@ -513,114 +513,6 @@
             max-width: 85ch;
         }
 
-        .notes-controls {
-            margin-bottom: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .notes-search-row {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .notes-search {
-            flex: 1;
-            min-width: 220px;
-            padding: 9px 14px;
-            font-size: 0.88rem;
-            font-family: inherit;
-            color: var(--text);
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            transition: border-color 0.2s;
-        }
-
-        .notes-search:focus {
-            border-color: var(--link);
-            outline: none;
-        }
-
-        .notes-expand-btn {
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 9px 14px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .notes-expand-btn:hover {
-            border-color: var(--link);
-            color: var(--link);
-        }
-
-        .notes-filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .notes-filter-pill {
-            font-size: 0.78rem;
-            font-weight: 500;
-            padding: 4px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: transparent;
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .notes-filter-pill:hover {
-            border-color: var(--text-light);
-            color: var(--text);
-        }
-
-        .notes-filter-pill.active {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
-        }
-
-        .notes-filter-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .notes-count {
-            margin-left: auto;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            color: var(--text-light);
-        }
-
-        .notes-empty {
-            padding: 32px 20px;
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.9rem;
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-        }
-
         /* Book-style notes */
         .book-chapter {
             margin-bottom: 8px;
@@ -891,94 +783,6 @@
             font-size: 0.88rem;
             color: var(--text-secondary);
             line-height: 1.7;
-        }
-
-        /* Timeline */
-        .notes-timeline {
-            margin-top: 48px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border);
-        }
-
-        .timeline-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .timeline-header-row h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        .timeline-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-size: 0.76rem;
-            color: var(--text-light);
-        }
-
-        .timeline-legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .timeline-year-group {
-            margin-bottom: 24px;
-        }
-
-        .timeline-year-group:last-child {
-            margin-bottom: 0;
-        }
-
-        .timeline-year-title {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 10px;
-        }
-
-        .timeline-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .timeline-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 11px;
-            border-radius: 6px;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-            text-decoration: none;
-            transition: border-color 0.2s, color 0.2s, transform 0.15s;
-        }
-
-        .timeline-chip:hover {
-            border-color: var(--link);
-            color: var(--text);
-            text-decoration: none;
-            transform: translateY(-1px);
-        }
-
-        .timeline-chip-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
         }
 
         /* Footer */
@@ -1438,7 +1242,6 @@
         is a massive source of happiness for me, and I truly hope this collection can be a valuable resource for you, too.
         </p>
 
-        <div id="notes-controls" class="notes-controls"></div>
         <div id="notes-book"></div>
 
         <div class="random-explore">
@@ -1451,8 +1254,6 @@
             </div>
             <div class="random-cards" id="random-cards"></div>
         </div>
-
-        <div class="notes-timeline" id="notes-timeline"></div>
     </section>
 
     <!-- Projects -->
@@ -1770,86 +1571,12 @@
             notesCountEl.setAttribute('data-target', String(allNotes.length));
         }
 
-        var notesState = {
-            query: '',
-            topic: 'all',
-            allExpanded: false
-        };
-
         function getChapterTitle(ch) {
             return isZh ? ch.titleZh : ch.title;
         }
 
         function getSubtopicTitle(sub) {
             return isZh ? sub.titleZh : sub.title;
-        }
-
-        function noteMatches(note) {
-            if (notesState.topic !== 'all' && note.chapter !== notesState.topic) {
-                return false;
-            }
-            if (!notesState.query) return true;
-            var q = notesState.query.toLowerCase();
-            var ch = chapterById[note.chapter];
-            var chText = ch ? (ch.title + ' ' + ch.titleZh + ' ' + ch.shortTitle).toLowerCase() : '';
-            return (
-                note.title.toLowerCase().indexOf(q) !== -1 ||
-                note.desc.toLowerCase().indexOf(q) !== -1 ||
-                chText.indexOf(q) !== -1
-            );
-        }
-
-        function renderNotesControls() {
-            var mount = document.getElementById('notes-controls');
-            if (!mount) return;
-            var searchPlaceholder = isZh ? '按标题、主题或关键词搜索笔记…' : 'Search notes by title, topic, or keyword...';
-            var allLabel = isZh ? '全部' : 'All';
-            var expandLabel = notesState.allExpanded
-                ? (isZh ? '全部折叠' : 'Collapse all')
-                : (isZh ? '全部展开' : 'Expand all');
-
-            var pillsHtml = '<button type="button" class="notes-filter-pill' + (notesState.topic === 'all' ? ' active' : '') + '" data-topic="all">' + escapeHtml(allLabel) + '</button>';
-            chapters.forEach(function(ch) {
-                var active = notesState.topic === ch.id ? ' active' : '';
-                pillsHtml += '<button type="button" class="notes-filter-pill' + active + '" data-topic="' + escapeHtml(ch.id) + '">' +
-                    '<span class="notes-filter-dot" style="background:' + escapeHtml(ch.color) + '"></span>' +
-                    escapeHtml(getChapterTitle(ch)) +
-                    '</button>';
-            });
-
-            mount.innerHTML =
-                '<div class="notes-search-row">' +
-                    '<input type="search" id="notes-search-input" class="notes-search" placeholder="' + escapeHtml(searchPlaceholder) + '" aria-label="' + escapeHtml(searchPlaceholder) + '" value="' + escapeHtml(notesState.query) + '">' +
-                    '<button type="button" id="notes-expand-btn" class="notes-expand-btn">' + escapeHtml(expandLabel) + '</button>' +
-                '</div>' +
-                '<div class="notes-filter-row">' +
-                    pillsHtml +
-                    '<span class="notes-count" id="notes-match-count"></span>' +
-                '</div>';
-
-            var searchInput = document.getElementById('notes-search-input');
-            searchInput.addEventListener('input', function() {
-                notesState.query = this.value.trim();
-                renderNotesBook();
-            });
-
-            document.getElementById('notes-expand-btn').addEventListener('click', function() {
-                notesState.allExpanded = !notesState.allExpanded;
-                this.textContent = notesState.allExpanded
-                    ? (isZh ? '全部折叠' : 'Collapse all')
-                    : (isZh ? '全部展开' : 'Expand all');
-                renderNotesBook();
-            });
-
-            mount.querySelectorAll('.notes-filter-pill').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    notesState.topic = this.getAttribute('data-topic');
-                    mount.querySelectorAll('.notes-filter-pill').forEach(function(b) {
-                        b.classList.toggle('active', b === btn);
-                    });
-                    renderNotesBook();
-                });
-            });
         }
 
         function renderEntryHtml(note) {
@@ -1863,26 +1590,10 @@
         function renderNotesBook() {
             var book = document.getElementById('notes-book');
             if (!book) return;
-            var filtered = allNotes.filter(noteMatches);
-            var isFiltering = Boolean(notesState.query || notesState.topic !== 'all');
-            var autoOpen = isFiltering || notesState.allExpanded;
-
-            var countEl = document.getElementById('notes-match-count');
-            if (countEl) {
-                countEl.textContent = isZh
-                    ? (filtered.length + ' / ' + allNotes.length + ' 篇笔记')
-                    : (filtered.length + ' / ' + allNotes.length + ' notes');
-            }
-
-            if (filtered.length === 0) {
-                var emptyText = isZh ? '没有找到匹配的笔记。' : 'No notes match your search.';
-                book.innerHTML = '<div class="notes-empty">' + escapeHtml(emptyText) + '</div>';
-                return;
-            }
 
             var html = '';
             chapters.forEach(function(ch) {
-                var chNotes = filtered.filter(function(n) { return n.chapter === ch.id; });
+                var chNotes = allNotes.filter(function(n) { return n.chapter === ch.id; });
                 if (chNotes.length === 0) return;
 
                 var bodyHtml = '';
@@ -1890,8 +1601,8 @@
                     ch.subtopics.forEach(function(sub) {
                         var subNotes = chNotes.filter(function(n) { return n.subtopic === sub.id; });
                         if (subNotes.length === 0) return;
-                        bodyHtml += '<div class="subtopic' + (autoOpen ? ' open' : '') + '">' +
-                            '<div class="subtopic-heading" role="button" tabindex="0" aria-expanded="' + (autoOpen ? 'true' : 'false') + '">' +
+                        bodyHtml += '<div class="subtopic">' +
+                            '<div class="subtopic-heading" role="button" tabindex="0" aria-expanded="false">' +
                                 '<span class="subtopic-toggle">&#9654;</span>' +
                                 '<span>' + escapeHtml(getSubtopicTitle(sub)) + '</span>' +
                             '</div>' +
@@ -1902,8 +1613,8 @@
                     bodyHtml = chNotes.map(renderEntryHtml).join('');
                 }
 
-                html += '<div class="book-chapter' + (autoOpen ? ' open' : '') + '">' +
-                    '<div class="chapter-header" role="button" tabindex="0" aria-expanded="' + (autoOpen ? 'true' : 'false') + '">' +
+                html += '<div class="book-chapter">' +
+                    '<div class="chapter-header" role="button" tabindex="0" aria-expanded="false">' +
                         '<span class="chapter-toggle">&#9654;</span>' +
                         '<span class="chapter-color ' + escapeHtml(ch.colorClass) + '"></span>' +
                         '<span class="chapter-title">' + escapeHtml(getChapterTitle(ch)) + '</span>' +
@@ -1961,43 +1672,6 @@
             }).join('');
         }
 
-        function renderTimeline() {
-            var mount = document.getElementById('notes-timeline');
-            if (!mount) return;
-            var heading = isZh ? '按时间线探索' : 'Explore by Timeline';
-            var legendHtml = chapters.map(function(ch) {
-                return '<span class="timeline-legend-item">' +
-                    '<span class="timeline-chip-dot" style="background:' + escapeHtml(ch.color) + '"></span>' +
-                    escapeHtml(isZh ? ch.titleZh : ch.shortTitle) +
-                    '</span>';
-            }).join('');
-
-            var years = [2025, 2026];
-            var yearsHtml = years.map(function(yr) {
-                var items = allNotes
-                    .filter(function(n) { return n.year === yr; })
-                    .sort(function(a, b) { return a.timelineOrder - b.timelineOrder; });
-                var chips = items.map(function(note) {
-                    var ch = chapterById[note.chapter] || { color: 'var(--link)' };
-                    return '<a href="' + escapeHtml(note.url) + '" class="timeline-chip">' +
-                        '<span class="timeline-chip-dot" style="background:' + escapeHtml(ch.color) + '"></span>' +
-                        '<span>' + escapeHtml(note.title) + '</span>' +
-                        '</a>';
-                }).join('');
-                return '<div class="timeline-year-group">' +
-                    '<div class="timeline-year-title">' + yr + ' (' + items.length + ')</div>' +
-                    '<div class="timeline-chips">' + chips + '</div>' +
-                    '</div>';
-            }).join('');
-
-            mount.innerHTML =
-                '<div class="timeline-header-row">' +
-                    '<h3>' + escapeHtml(heading) + '</h3>' +
-                    '<div class="timeline-legend">' + legendHtml + '</div>' +
-                '</div>' +
-                yearsHtml;
-        }
-
         var randomBtn = document.getElementById('random-refresh-btn');
         if (randomBtn) {
             randomBtn.addEventListener('click', shuffleRandomCards);
@@ -2040,10 +1714,8 @@
                 }
             });
             updateReadMoreLabel();
-            renderNotesControls();
             renderNotesBook();
             shuffleRandomCards();
-            renderTimeline();
         }
 
         langBtn.addEventListener('click', function() {
