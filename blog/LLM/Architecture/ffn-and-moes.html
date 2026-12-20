@@ -30,152 +30,233 @@
 
     <div class="post-content">
         <p style="font-size: 0.9rem; color: var(--text-light, #999); margin-bottom: 24px;">A concise handwritten version of this note is available as a <a href="../../../notes/LLM/Architecture/FFN and MoEs.pdf">PDF</a>.</p>
-        <p>The idea behind Mixture of Experts is simple and powerful: 
-        <strong>instead of one large FFN that every token passes through, have many smaller "expert" FFNs and a learned router that picks which ones to use for each token</strong>. 
-        This gives the model more parameters (capacity) without proportionally increasing compute.</p>
 
-        <h2>Background: The FFN in a Transformer Block</h2>
-        <p>A standard Transformer block consists of two sub-layers: 
-            an attention layer followed by a feed-forward network (FFN). 
-            The FFN is applied independently to each token position and typically consists of two linear transformations with a nonlinear activation in between:</p>
+        <p>Mixture of Experts (MoE) is a neural network architecture that <strong>replaces a single dense feed-forward layer with multiple specialized "experts" in order to improve compute efficiency while scaling up the model capacity</strong>.</p>
+
+        <h2>Where MoE Fits in a LLM</h2>
+        <p>In general, LLM consists of multiple transformer blocks on top of one another. Each Transformer block consists of an attention layer followed by a LayerNorm and residual connection, and then a feed-forward network (FFN) followed by another LayerNorm and residual connection.</p>
+        <p>MoE replaces the FFN layer inside the Transformer block, while the attention layer remains unchanged.</p>
+
+        <svg viewBox="0 0 560 410" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:560px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="tb-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="tb-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
+
+            <!-- Upper block (summary of top layers) -->
+            <line x1="210" y1="68" x2="210" y2="82" stroke="none"/>
+            <circle cx="210" cy="24" r="8" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <line x1="205" y1="24" x2="215" y2="24" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="19" x2="210" y2="29" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="40" x2="210" y2="33" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+            <rect x="140" y="40" width="140" height="28" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="210" y="59" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">FFN</text>
+            <line x1="210" y1="82" x2="210" y2="69" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+            <polyline points="210,75 112,75 112,24 201,24" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#tb-k)"/>
+
+            <circle cx="210" cy="90" r="8" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <line x1="205" y1="90" x2="215" y2="90" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="85" x2="210" y2="95" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="108" x2="210" y2="99" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+            <rect x="140" y="108" width="140" height="32" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="210" y="129" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">Attention Layer</text>
+            <line x1="210" y1="156" x2="210" y2="141" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+            <polyline points="210,148 112,148 112,90 201,90" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#tb-k)"/>
+
+            <!-- Middle ellipsis -->
+            <text x="210" y="175" text-anchor="middle" font-size="18" font-family="Inter, sans-serif" fill="#666">⋮</text>
+            <text x="236" y="174" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#666">~ N layers</text>
+
+            <!-- Lower Transformer block (dashed red) -->
+            <rect x="80" y="192" width="230" height="184" rx="6" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <line x1="210" y1="200" x2="210" y2="184" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+
+            <circle cx="210" cy="208" r="8" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <line x1="205" y1="208" x2="215" y2="208" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="203" x2="210" y2="213" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="226" x2="210" y2="217" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+
+            <rect x="140" y="226" width="140" height="32" rx="4" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="210" y="247" text-anchor="middle" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">FFN</text>
+            <line x1="210" y1="280" x2="210" y2="259" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+            <polyline points="210,268 106,268 106,208 201,208" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#tb-k)"/>
+
+            <circle cx="210" cy="288" r="8" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <line x1="205" y1="288" x2="215" y2="288" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="283" x2="210" y2="293" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="210" y1="312" x2="210" y2="297" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+
+            <rect x="140" y="312" width="140" height="34" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="210" y="334" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">Attention Layer</text>
+            <line x1="210" y1="382" x2="210" y2="347" stroke="#1a1a1a" stroke-width="1.3" marker-end="url(#tb-k)"/>
+            <polyline points="210,360 106,360 106,288 201,288" fill="none" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#tb-k)"/>
+
+            <text x="210" y="398" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#666">Input</text>
+
+            <!-- Right-side annotations -->
+            <line x1="330" y1="242" x2="284" y2="242" stroke="#2563eb" stroke-width="1.5" marker-end="url(#tb-b)"/>
+            <text x="336" y="246" text-anchor="start" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">MoE happens here</text>
+
+            <line x1="330" y1="288" x2="222" y2="288" stroke="#666" stroke-width="1.1" stroke-dasharray="3,3"/>
+            <text x="336" y="292" text-anchor="start" font-size="11.5" font-family="Inter, sans-serif" fill="#666">LayerNorm &amp; residual connection</text>
+
+            <text x="336" y="340" text-anchor="start" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#dc2626">Transformer block</text>
+        </svg>
+
+        <h2>Standard FFN vs. MoE in Transformers</h2>
+        <p>In a standard Transformer, the FFN takes the output from the attention layer $X \in \mathbb{R}^{s \times d_{\text{model}}}$, 
+           expands it to a wider intermediate dimension $d_{\text{up}}$ (often $\approx 4 \times d_{\text{down}}$), applies a nonlinearity project, 
+           and projects it back down to $d_{\text{down}} = d_{\text{model}}$:</p>
 
         $$\mathrm{FFN}(x) = W_2\, \mathrm{activation}(W_1 x + b_1) + b_2$$
 
-        <p>For example, if <code>d_model = 4096</code>, the FFN typically expands the dimension by a factor of 4 in the first layer (to 16384) 
-            and projects it back down in the second layer (back to 4096). The activation function is commonly GELU or SiLU in modern architectures.</p>
+        <p>In an MoE layer, this single dense FFN is replaced by multiple (say $m$) smaller experts alongside a learned router that chooses which experts process each token:</p>
 
-        <h2>Mixture of Experts (MoE): The Core Idea</h2>
-        <p>In a standard Transformer, every token passes through the same FFN. In a Mixture of Experts model, 
-           the single FFN is replaced by multiple FFN "experts" and a learned router that decides which experts each token should be sent to. 
-           This allows the model to have many more parameters (and thus more capacity) while only activating a small subset of them for any given token.</p>
+        <svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:880px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="cm-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="cm-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
 
-        <p><strong>Key point: MoE replaces the FFN layer (not the attention layer) in the Transformer block.</strong> The attention layer remains unchanged.</p>
+            <!-- Left: Standard FFN -->
+            <text x="150" y="28" text-anchor="middle" font-size="14" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">Standard FFN in Transformers</text>
 
-        <h3>Architecture Overview</h3>
-        <p>The overall Transformer still has ~N layers stacked on top of each other, where each layer contains an attention sub-layer and a FFN sub-layer. 
-           In the MoE variant, some or all of the FFN sub-layers are replaced by the MoE module:</p>
+            <text x="150" y="76" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">Output</text>
+            <line x1="150" y1="146" x2="150" y2="88" stroke="#2563eb" stroke-width="1.6" marker-end="url(#cm-b)"/>
 
-        <div class="diagram">
-            <svg width="520" height="420" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
-                <!-- Standard side -->
-<text x="100" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">Standard</text>
-                <rect x="40" y="30" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-                <text x="100" y="53" text-anchor="middle" font-size="12" fill="#1a1a1a">FFN</text>
-                <!-- Swapped y1 and y2 to point UP -->
-                <line x1="100" y1="86" x2="100" y2="66" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <rect x="40" y="86" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-                <text x="100" y="109" text-anchor="middle" font-size="12" fill="#1a1a1a">Attention</text>
-                <!-- Swapped y1 and y2 -->
-                <line x1="100" y1="142" x2="100" y2="122" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
+            <rect x="90" y="146" width="120" height="32" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="150" y="167" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">d_down</text>
+            <text x="220" y="166" text-anchor="start" font-size="11.5" font-family="Inter, sans-serif" fill="#666">d_down = d_model</text>
 
-                <text x="100" y="158" text-anchor="middle" font-size="18" fill="#666">...</text>
-                <text x="155" y="158" text-anchor="start" font-size="11" fill="#999">x N layers</text>
+            <line x1="150" y1="236" x2="150" y2="180" stroke="#2563eb" stroke-width="1.6" marker-end="url(#cm-b)"/>
 
-                <!-- Swapped y1 and y2 -->
-                <line x1="100" y1="185" x2="100" y2="165" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <rect x="40" y="185" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-                <text x="100" y="208" text-anchor="middle" font-size="12" fill="#1a1a1a">FFN</text>
-                <!-- Swapped y1 and y2 -->
-                <line x1="100" y1="241" x2="100" y2="221" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <rect x="40" y="241" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-                <text x="100" y="264" text-anchor="middle" font-size="12" fill="#1a1a1a">Attention</text>
-                <!-- Swapped y1 and y2 -->
-                <line x1="100" y1="297" x2="100" y2="277" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <text x="100" y="312" text-anchor="middle" font-size="12" fill="#666">Input</text>
+            <rect x="40" y="236" width="220" height="32" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="150" y="257" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">d_up</text>
+            <text x="216" y="220" text-anchor="start" font-size="11.5" font-family="Inter, sans-serif" fill="#16a34a">often ≈ 4 × d_down</text>
+            <path d="M236,225 Q226,232 220,235" fill="none" stroke="#16a34a" stroke-width="1.2"/>
 
-                <!-- MoE side -->
-                <text x="380" y="20" text-anchor="middle" font-size="13" font-weight="600" fill="#1a1a1a">MoE Variant</text>
-                <rect x="320" y="30" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-                <text x="380" y="53" text-anchor="middle" font-size="12" fill="#1a1a1a">FFN</text>
-                <!-- Swapped y1 and y2 -->
-                <line x1="380" y1="86" x2="380" y2="66" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <rect x="320" y="86" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-                <text x="380" y="109" text-anchor="middle" font-size="12" fill="#1a1a1a">Attention</text>
-                <!-- Swapped y1 and y2 -->
-                <line x1="380" y1="142" x2="380" y2="122" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
+            <line x1="150" y1="324" x2="150" y2="270" stroke="#2563eb" stroke-width="1.6" marker-end="url(#cm-b)"/>
+            <text x="150" y="344" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#2563eb">input from attention ∈ ℝ^(s × d_model)</text>
 
-                <text x="380" y="158" text-anchor="middle" font-size="18" fill="#666">...</text>
-                <text x="435" y="158" text-anchor="start" font-size="11" fill="#999">x N layers</text>
+            <!-- Divider -->
+            <line x1="355" y1="20" x2="355" y2="410" stroke="#e8e8e4" stroke-width="1.5"/>
 
-                <!-- Swapped y1 and y2 -->
-                <line x1="380" y1="185" x2="380" y2="165" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <rect x="310" y="185" width="140" height="36" rx="4" fill="none" stroke="#2563eb" stroke-width="2"/>
-                <text x="380" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#2563eb">MoE (Experts)</text>
-                <!-- Swapped y1 and y2 -->
-                <line x1="380" y1="241" x2="380" y2="221" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <rect x="320" y="241" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
-                <text x="380" y="264" text-anchor="middle" font-size="12" fill="#1a1a1a">Attention</text>
-                <!-- Swapped y1 and y2 -->
-                <line x1="380" y1="297" x2="380" y2="277" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#arrow)"/>
-                <text x="380" y="312" text-anchor="middle" font-size="12" fill="#666">Input</text>
+            <!-- Right: MoE in Transformers -->
+            <text x="610" y="28" text-anchor="middle" font-size="14" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">MoE in Transformers</text>
 
-                <!-- Annotation -->
-                <text x="260" y="370" text-anchor="middle" font-size="11" fill="#999">MoE replaces the FFN layer; attention stays the same.</text>
+            <text x="610" y="62" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">Output</text>
+            <line x1="610" y1="92" x2="610" y2="70" stroke="#2563eb" stroke-width="1.6" marker-end="url(#cm-b)"/>
 
-                <!-- Arrow marker -->
-                <defs>
-                    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-                        <path d="M0,0 L8,3 L0,6" fill="none" stroke="#1a1a1a" stroke-width="1"/>
-                    </marker>
-                </defs>
-            </svg>
-        </div>
+            <text x="610" y="109" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">Weighted Sum</text>
+            <text x="698" y="96" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#dc2626">S_i y_i + S_j y_j</text>
+            <text x="698" y="112" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#dc2626">weighted by router scores</text>
 
-        <h2>The Router</h2>
-        <p>The router is the mechanism that decides which experts handle each token. It is a simple learned linear projection from the token representation to a score for each expert:</p>
+            <!-- Converging arrows to Weighted Sum -->
+            <line x1="475" y1="182" x2="582" y2="117" stroke="#2563eb" stroke-width="1.5" marker-end="url(#cm-b)"/>
+            <line x1="610" y1="182" x2="610" y2="119" stroke="#2563eb" stroke-width="1.5" marker-end="url(#cm-b)"/>
+            <line x1="745" y1="182" x2="638" y2="117" stroke="#2563eb" stroke-width="1.5" marker-end="url(#cm-b)"/>
 
-        $$\text{router\_logits} = \mathrm{Softmax}(x W_R) \qquad (\text{where } W_R \text{ has shape } (d_{\text{model}}, \text{num\_experts}))$$
+            <!-- Expert 1 -->
+            <rect x="410" y="168" width="130" height="106" rx="4" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <text x="475" y="160" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#dc2626">expert 1</text>
+            <rect x="435" y="182" width="80" height="24" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="475" y="198" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#1a1a1a">d_down</text>
+            <line x1="475" y1="230" x2="475" y2="208" stroke="#2563eb" stroke-width="1.3" marker-end="url(#cm-b)"/>
+            <rect x="420" y="230" width="110" height="24" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="475" y="246" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#1a1a1a">d_up</text>
 
-        <p>The input $x$ here is the output of the attention layer. For example, with a sequence of 300 tokens and <code>d_model = 4096</code>, 
-           the input shape would be <code>(300, 4096)</code>, and the router produces scores of shape <code>(300, num_experts)</code>, one score per expert for each token.</p>
+            <!-- Ellipsis between experts -->
+            <text x="610" y="224" text-anchor="middle" font-size="18" font-family="Inter, sans-serif" fill="#666">. . .</text>
 
-        <h3>Top-K Selection</h3>
-        <p>The router assigns a score to each expert, but we do not activate all of them. Instead, we pick the top-K experts (typically $K=2$) for each token:</p>
+            <!-- Expert m -->
+            <rect x="680" y="168" width="130" height="106" rx="4" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <text x="745" y="160" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#dc2626">expert m</text>
+            <rect x="705" y="182" width="80" height="24" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="745" y="198" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#1a1a1a">d_down</text>
+            <line x1="745" y1="230" x2="745" y2="208" stroke="#2563eb" stroke-width="1.3" marker-end="url(#cm-b)"/>
+            <rect x="690" y="230" width="110" height="24" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="745" y="246" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#1a1a1a">d_up</text>
+
+            <!-- Fanning arrows from Router -->
+            <line x1="555" y1="314" x2="475" y2="278" stroke="#2563eb" stroke-width="1.5" marker-end="url(#cm-b)"/>
+            <line x1="610" y1="314" x2="610" y2="278" stroke="#2563eb" stroke-width="1.5" marker-end="url(#cm-b)"/>
+            <line x1="665" y1="314" x2="745" y2="278" stroke="#2563eb" stroke-width="1.5" marker-end="url(#cm-b)"/>
+
+            <!-- Router box -->
+            <rect x="515" y="314" width="190" height="32" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="610" y="335" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">Router</text>
+
+            <line x1="610" y1="382" x2="610" y2="348" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#cm-k)"/>
+            <text x="610" y="398" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">input from attention</text>
+
+            <!-- Bottom-left router notes -->
+            <text x="372" y="366" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#2563eb">Softmax(x_i W_R), W_R ∈ ℝ^(d_model × m)</text>
+            <text x="372" y="382" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#2563eb">pick top-2 &amp; renormalize (S_1 + S_2 = 1)</text>
+
+            <!-- Right expert specialization note -->
+            <text x="722" y="294" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#dc2626">Same structure, initialized alike;</text>
+            <text x="722" y="310" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#dc2626">specialize in domains, syntax, or languages</text>
+        </svg>
+
+        <h2>The Router and Experts</h2>
+        <p>The router is a learned linear projection that assigns each token $x_i$ a routing score over all $m$ experts:</p>
+
+        $$\text{router\_scores} = \mathrm{Softmax}(x_i W_R) \qquad \left(W_R \in \mathbb{R}^{d_{\text{model}} \times m},\; m = \text{number of experts}\right)$$
+
+        <h3>Top-K Selection and Combination</h3>
+        <p>Even though the router scores every expert, we do not evaluate all of them. Instead, for each token $x_i$ we normally select the <strong>top-2</strong> experts:</p>
         <ul>
-            <li>Compute router scores for all experts</li>
-            <li>Select the top-K scores (e.g., top-2)</li>
-            <li>Zero out all other scores</li>
-            <li>Renormalize the remaining K scores so they sum to 1 (i.e., $S_1 + S_2 = 1$)</li>
+            <li>Compute the router score for each of the $m$ experts.</li>
+            <li>Pick the top-2 experts and zero out all other scores.</li>
+            <li>Renormalize the two largest scores so they sum to $1$ (i.e. $S_1 + S_2 = 1$).</li>
+            <li>Combine the selected expert outputs via a weighted sum: $\text{output} = S_i y_i + S_j y_j$.</li>
+        </ul>
+        <p>Because only a small subset of experts runs for any given token, the layer is <em>sparse</em>.</p>
+
+        <h3>The Experts</h3>
+        <p>Each expert has the exact same FFN structure ($d_{\text{up}} \to d_{\text{down}}$) and is normally initialized the same way at the start of training.
+        During training, different experts learn to specialize in different domains, syntax patterns, or languages, etc.</p>
+
+        <h2>Intuition Behind MoE</h2>
+        <blockquote>Empirical observation: in a standard FFN, most neurons are almost doing nothing.</blockquote>
+        <ul>
+            <li>With <strong>ReLU</strong> in the $d_{\text{up}}$ layer, most (e.g., $&gt;90\%$) neurons output $0$.</li>
+            <li>With <strong>SwiGLU</strong>, most outputs are very close to $0$.</li>
+        </ul>
+        <p>The FFN layers act like a <strong>knowledge pool</strong> in an LLM (see <a href="../Interpretability &amp; Safety/polysemanticity-and-superposition.html">Polysemanticity and Superposition</a> for more on how FFN neurons represent concepts and activate sparsely): for any given input token, only a small portion of that stored knowledge is actually required. 
+           Since most neurons contribute almost nothing on a single input, computing all of their outputs is wasteful. MoE improves compute efficiency by splitting the dense 
+           FFN into multiple experts and using the router to predict which neurons (experts) will actually be used.</p>
+
+        <h2>Why Does This Matter in Practice?</h2>
+        <ul>
+            <li><strong>Without MoE (dense models):</strong> compute scales proportionally with model size. For example, $8\times$ model size requires roughly $8\times$ more compute.</li>
+            <li><strong>With MoE:</strong> we can scale up total model size (by adding more experts) while keeping the active compute per token roughly the same.</li>
         </ul>
 
-        <p>Only two experts are activated per token. This is what makes MoE "sparse". Despite having many experts, only a small subset does computation for any given token.</p>
-
-        <h3>Combining Expert Outputs</h3>
-        <p>Once the top-K experts have processed the token, their outputs are combined via a weighted sum using the normalized router scores:</p>
-
-        $$\text{output} = S_1 y_1 + S_2 y_2$$
-
-        <p>where:</p>
-        $$\begin{aligned}
-        S_1, S_2 &= \text{normalized routing scores } (S_1 + S_2 = 1) \\
-        y_1, y_2 &= \text{outputs from the two selected experts}
-        \end{aligned}$$
-
-        <h2>The Experts</h2>
-        <p>Each expert is structurally identical to a standard FFN: two linear layers with a nonlinear activation in between. They all share the same architecture and are normally initialized the same way at the start of training, but they diverge and specialize as training progresses.</p>
-
-        $$\text{Expert}_i(x) = W_{2,i}\, \mathrm{GELU}(W_{1,i}\, x)$$
-
-        <p>Dimensions (example):</p>
-        $$\begin{aligned}
-        \text{First layer:} &\quad 4096 \to 4096k \quad (\text{expand}) \\
-        \text{Second layer:} &\quad 4096k \to 4096 \quad (\text{project back})
-        \end{aligned}$$
-
-        <p>The key difference from a standard Transformer is that instead of one large FFN shared across all tokens, there are many smaller experts, and each token only uses a few of them. This dramatically increases the total parameter count while keeping the per-token compute roughly constant.</p>
-
-        <h2>How the Router Gets Trained</h2>
-        <p>A natural question is: how do gradients flow through the top-K selection, which is a discrete operation? The approach used in practice introduces a constant mask matrix. Conceptually:</p>
-
-        $$\text{scores} = \mathrm{Softmax}(x W_R M_{\text{mask}})$$
-
-        <p>The mask $M_{\text{mask}}$ is derived from the top-K selection and applied to allow gradients to flow back through the softmax to the router weights $W_R$. 
-            Since the softmax and the linear projection are both differentiable, the router weights get updated via standard backpropagation. 
-            The top-K selection itself is handled by zeroing out non-selected logits before the softmax (or equivalently, setting them to negative infinity), 
-            which means the gradient with respect to those positions is zero, while the gradient flows normally through the selected positions.</p>
+        <h2>Problems with MoE</h2>
+        <p>MoE is very useful and quite standard in most LLMs. However, it does not come free:</p>
+        <ol>
+            <li><strong>Training is much harder (expert collapse):</strong> routers tend to collapse and send most or almost all tokens to just one or two experts. 
+                Preventing this requires forcing the router to distribute tokens across experts more evenly (for example, by adding a load-balancing auxiliary loss), 
+                which can hurt training quality or make training unstable.</li>
+            <li><strong>Hardware bottleneck (memory):</strong> although active compute does not scale proportionally with model size,
+                <strong>all expert weights still need to be stored in GPU memory (VRAM)</strong>, which can cause severe memory bottlenecks.
+                In addition, if not engineered carefully (for example, with a batch size of 32 where almost every expert is activated across the batch and its weights must be loaded from VRAM into SRAM,
+                see <a href="../../Computer Science/Fundamentals/gpu-basics.html#memory-bound">GPU Basics</a>),
+                MoE may not speed up execution at all when the workload is memory-bound.</li>
+        </ol>
 
         <h2>Implementation</h2>
-        <p>Below is a PyTorch implementation that illustrates the full MoE mechanism. It includes an individual expert FFN class and the sparse MoE layer with routing logic:</p>
+        <p>To see how MoE works in detail, I find it very helpful to look at the code directly. 
+            Below is a minimal PyTorch implementation of a sparse MoE layer with top-K routing and individual expert FFNs:</p>
 
         <h3>Expert FFN</h3>
         <pre><code>import torch
@@ -262,7 +343,6 @@ class ExpertFFN(nn.Module):
         <h2>References</h2>
         <ul>
             <li>Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G. and Dean, J., 2017. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. arXiv preprint arXiv:1701.06538.</li>
-            <li>Fedus, W., Zoph, B. and Shazeer, N., 2022. Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity. Journal of Machine Learning Research, 23(120), pp.1-39.</li>
         </ul>
     </div>
 </article>
