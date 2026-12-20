@@ -57,9 +57,9 @@ button:focus-visible {
 }
 
 .post {
-    max-width: 840px;
+    max-width: 1350px;
     margin: 0 auto;
-    padding: 48px 24px 100px;
+    padding: 60px 24px 100px;
 }
 
 .post-topbar {
