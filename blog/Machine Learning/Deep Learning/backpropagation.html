@@ -54,10 +54,57 @@
 
         <p>Here's the architecture visually:</p>
 
-        <pre><code>x₁ ──┐
-x₂ ──┤
- ⋮   ├──→ m ──→ ReLU ──→ z ──→ ŷ
-xₙ ──┘</code></pre>
+        <svg viewBox="0 0 640 185" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:640px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="bp1-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="bp1-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
+
+            <!-- Input nodes x_1, x_2, ..., x_n -->
+            <circle cx="58" cy="30" r="18" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="58" y="35" text-anchor="middle" font-size="13" font-style="italic" font-family="Inter, sans-serif" fill="#1a1a1a">x₁</text>
+
+            <circle cx="58" cy="76" r="18" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="58" y="81" text-anchor="middle" font-size="13" font-style="italic" font-family="Inter, sans-serif" fill="#1a1a1a">x₂</text>
+
+            <text x="58" y="116" text-anchor="middle" font-size="16" font-family="Inter, sans-serif" fill="#666">⋮</text>
+
+            <circle cx="58" cy="150" r="18" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="58" y="155" text-anchor="middle" font-size="13" font-style="italic" font-family="Inter, sans-serif" fill="#1a1a1a">xₙ</text>
+
+            <!-- Edges into m -->
+            <line x1="76" y1="32" x2="180" y2="85" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#bp1-k)"/>
+            <line x1="76" y1="77" x2="178" y2="89" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#bp1-k)"/>
+            <line x1="76" y1="148" x2="180" y2="97" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#bp1-k)"/>
+            <text x="128" y="48" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#2563eb">Δ₁, b₁</text>
+
+            <!-- m -->
+            <circle cx="204" cy="90" r="21" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="204" y="95" text-anchor="middle" font-size="14" font-style="italic" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">m</text>
+
+            <line x1="225" y1="90" x2="278" y2="90" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#bp1-k)"/>
+
+            <!-- ReLU -->
+            <rect x="282" y="70" width="76" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="320" y="95" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">ReLU</text>
+
+            <line x1="358" y1="90" x2="408" y2="90" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#bp1-k)"/>
+
+            <!-- z -->
+            <circle cx="432" cy="90" r="21" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="432" y="95" text-anchor="middle" font-size="14" font-style="italic" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">z</text>
+
+            <line x1="453" y1="90" x2="528" y2="90" stroke="#2563eb" stroke-width="1.5" marker-end="url(#bp1-b)"/>
+            <text x="490" y="80" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#2563eb">Δ₂, b₂</text>
+
+            <!-- y_hat -->
+            <circle cx="554" cy="90" r="21" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="554" y="95" text-anchor="middle" font-size="14" font-style="italic" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">ŷ</text>
+        </svg>
 
         <p>The dimensions work out like this:</p>
 

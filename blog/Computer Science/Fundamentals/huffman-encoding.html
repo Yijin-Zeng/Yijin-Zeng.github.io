@@ -41,7 +41,36 @@
 
         <p>If we have $2^n$ unique symbols, a naive way is to give each symbol an equal-length binary string. With four symbols a, b, c, d:</p>
 
-        <pre><code>a → 00    b → 01    c → 10    d → 11</code></pre>
+        <svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:640px; display:block; margin:0 auto 28px;" role="img" aria-label="Naive fixed-length 2-bit encoding mapping symbols a, b, c, d to 00, 01, 10, 11">
+            <defs>
+                <marker id="huf1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb"/>
+                </marker>
+            </defs>
+            <rect x="8" y="8" width="624" height="104" rx="10" fill="#fafaf8" stroke="#e5e5e0" stroke-width="1"/>
+            <!-- 4 columns centered -->
+            <g text-anchor="middle" font-family="Inter, sans-serif">
+                <circle cx="130" cy="34" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+                <text x="130" y="39" font-size="13" font-weight="600" fill="#1e3a8a">a</text>
+                <line x1="130" y1="51" x2="130" y2="74" stroke="#2563eb" stroke-width="1.6" marker-end="url(#huf1-arrow)"/>
+                <text x="130" y="96" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#1a1a1a">00</text>
+
+                <circle cx="256" cy="34" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+                <text x="256" y="39" font-size="13" font-weight="600" fill="#1e3a8a">b</text>
+                <line x1="256" y1="51" x2="256" y2="74" stroke="#2563eb" stroke-width="1.6" marker-end="url(#huf1-arrow)"/>
+                <text x="256" y="96" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#1a1a1a">01</text>
+
+                <circle cx="384" cy="34" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+                <text x="384" y="39" font-size="13" font-weight="600" fill="#1e3a8a">c</text>
+                <line x1="384" y1="51" x2="384" y2="74" stroke="#2563eb" stroke-width="1.6" marker-end="url(#huf1-arrow)"/>
+                <text x="384" y="96" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#1a1a1a">10</text>
+
+                <circle cx="510" cy="34" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+                <text x="510" y="39" font-size="13" font-weight="600" fill="#1e3a8a">d</text>
+                <line x1="510" y1="51" x2="510" y2="74" stroke="#2563eb" stroke-width="1.6" marker-end="url(#huf1-arrow)"/>
+                <text x="510" y="96" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#1a1a1a">11</text>
+            </g>
+        </svg>
 
         <p>But what if we know the frequencies of symbols in the message? Say:</p>
 
@@ -59,7 +88,63 @@
 
         <p>Here's the difficulty: we want to use as few bits as possible, but we want lossless compression, so we can't be too greedy. Say we cut a's code from <code>00</code> down to <code>0</code>:</p>
 
-        <pre><code>a → 0    b → 01    c → 10    d → 11</code></pre>
+        <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img" aria-label="Prefix collision when shortening code for a from 00 to 0 while keeping b as 01">
+            <defs>
+                <marker id="huf2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1a1a1a"/>
+                </marker>
+            </defs>
+            <rect x="8" y="8" width="664" height="169" rx="10" fill="#fafaf8" stroke="#e5e5e0" stroke-width="1"/>
+            <!-- Left: Fixed 2-bit -->
+            <text x="120" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#666">Fixed 2-bit code</text>
+            <g text-anchor="middle" font-family="Inter, sans-serif">
+                <text x="48" y="60" font-size="13" font-weight="600" fill="#1a1a1a">a</text>
+                <text x="48" y="76" font-size="11" fill="#666">↓</text>
+                <text x="48" y="96" font-family="JetBrains Mono, monospace" font-size="13" fill="#1a1a1a">00</text>
+
+                <text x="96" y="60" font-size="13" font-weight="600" fill="#1a1a1a">b</text>
+                <text x="96" y="76" font-size="11" fill="#666">↓</text>
+                <text x="96" y="96" font-family="JetBrains Mono, monospace" font-size="13" fill="#1a1a1a">01</text>
+
+                <text x="144" y="60" font-size="13" font-weight="600" fill="#1a1a1a">c</text>
+                <text x="144" y="76" font-size="11" fill="#666">↓</text>
+                <text x="144" y="96" font-family="JetBrains Mono, monospace" font-size="13" fill="#1a1a1a">10</text>
+
+                <text x="192" y="60" font-size="13" font-weight="600" fill="#1a1a1a">d</text>
+                <text x="192" y="76" font-size="11" fill="#666">↓</text>
+                <text x="192" y="96" font-family="JetBrains Mono, monospace" font-size="13" fill="#1a1a1a">11</text>
+            </g>
+
+            <!-- Center arrow: Cut a to 0 -->
+            <line x1="224" y1="74" x2="292" y2="74" stroke="#1a1a1a" stroke-width="1.8" marker-end="url(#huf2-arrow)"/>
+            <text x="258" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#2563eb">shorten a</text>
+
+            <!-- Right: Ambiguous prefix code -->
+            <text x="485" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#dc2626">Prefix collision (not uniquely decodable)</text>
+            <rect x="336" y="46" width="92" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <g text-anchor="middle" font-family="Inter, sans-serif">
+                <text x="358" y="64" font-size="13" font-weight="700" fill="#dc2626">a</text>
+                <text x="358" y="79" font-size="11" fill="#dc2626">↓</text>
+                <text x="358" y="97" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#dc2626">0</text>
+
+                <text x="406" y="64" font-size="13" font-weight="700" fill="#dc2626">b</text>
+                <text x="406" y="79" font-size="11" fill="#dc2626">↓</text>
+                <text x="406" y="97" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#dc2626">01</text>
+
+                <text x="454" y="64" font-size="13" font-weight="600" fill="#1a1a1a">c</text>
+                <text x="454" y="79" font-size="11" fill="#666">↓</text>
+                <text x="454" y="97" font-family="JetBrains Mono, monospace" font-size="13" fill="#1a1a1a">10</text>
+
+                <text x="502" y="64" font-size="13" font-weight="600" fill="#1a1a1a">d</text>
+                <text x="502" y="79" font-size="11" fill="#666">↓</text>
+                <text x="502" y="97" font-family="JetBrains Mono, monospace" font-size="13" fill="#1a1a1a">11</text>
+            </g>
+
+            <!-- Decoding ambiguity box -->
+            <rect x="336" y="114" width="318" height="48" rx="6" fill="#ffffff" stroke="#e5e5e0" stroke-width="1"/>
+            <text x="495" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#1a1a1a">Decode <tspan font-family="JetBrains Mono, monospace" font-weight="600">01011</tspan>: could be <tspan font-family="JetBrains Mono, monospace" fill="#2563eb">0 | 10 | 11 → acd</tspan></text>
+            <text x="518" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#666">or <tspan font-family="JetBrains Mono, monospace" fill="#dc2626">01 | 0 | 11 → bad</tspan>  (0 is prefix of 01)</text>
+        </svg>
 
         <p>Now how do we decode <code>01011</code>? It could be <code>0|10|11 → acd</code>, or it could be <code>01|0|11 → bad</code>. Ambiguous — the compression is no longer lossless.</p>
 
@@ -75,15 +160,64 @@
             <li>Repeat within each half until every branch has a single symbol.</li>
         </ol>
 
-        <pre><code>              (root)
-             0/    \1
-        {c,d,b}     a          ← 50% | 50% split
-        0/    \1
-    {c,d}      b               ← 25% | 25% split
-    0/  \1
-    c    d
+        <svg viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img" aria-label="Shannon-Fano binary tree splitting probabilities at each node into prefix-free codes">
+            <rect x="8" y="8" width="664" height="269" rx="10" fill="#fafaf8" stroke="#e5e5e0" stroke-width="1"/>
+            <!-- Edges -->
+            <line x1="305" y1="52" x2="210" y2="96" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="335" y1="52" x2="430" y2="96" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="196" y1="124" x2="132" y2="168" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="224" y1="124" x2="288" y2="168" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="118" y1="196" x2="72" y2="236" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="146" y1="196" x2="192" y2="236" stroke="#1a1a1a" stroke-width="1.8"/>
 
-a → 1    b → 01    c → 000    d → 001</code></pre>
+            <!-- Edge labels 0 / 1 -->
+            <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">
+                <text x="245" y="70" fill="#2563eb">0</text>
+                <text x="392" y="70" fill="#dc2626">1</text>
+                <text x="152" y="144" fill="#2563eb">0</text>
+                <text x="262" y="144" fill="#dc2626">1</text>
+                <text x="84" y="216" fill="#2563eb">0</text>
+                <text x="174" y="216" fill="#dc2626">1</text>
+            </g>
+
+            <!-- Internal nodes -->
+            <rect x="275" y="26" width="90" height="28" rx="14" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="320" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">root (100%)</text>
+
+            <rect x="160" y="96" width="100" height="28" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="210" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">{c, d, b} 50%</text>
+
+            <rect x="86" y="168" width="92" height="28" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="132" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">{c, d} 25%</text>
+
+            <!-- Leaf nodes -->
+            <rect x="398" y="96" width="76" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="436" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">a (50%)</text>
+
+            <rect x="250" y="168" width="76" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="288" y="188" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">b (25%)</text>
+
+            <rect x="28" y="232" width="88" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="72" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">c (12.5%)</text>
+
+            <rect x="148" y="232" width="88" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="192" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">d (12.5%)</text>
+
+            <!-- Split annotations -->
+            <text x="348" y="138" font-family="Inter, sans-serif" font-size="11" fill="#666">← 50% | 50% split</text>
+            <text x="305" y="208" font-family="Inter, sans-serif" font-size="11" fill="#666">← 25% | 25% split</text>
+
+            <!-- Codeword summary box -->
+            <rect x="498" y="34" width="154" height="128" rx="8" fill="#ffffff" stroke="#d4d4d0" stroke-width="1.2"/>
+            <text x="575" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">Resulting Codes</text>
+            <line x1="514" y1="64" x2="636" y2="64" stroke="#e5e5e0" stroke-width="1"/>
+            <g font-family="JetBrains Mono, monospace" font-size="12.5">
+                <text x="526" y="84" fill="#1a1a1a">a → <tspan font-weight="700" fill="#16a34a">1</tspan></text>
+                <text x="526" y="106" fill="#1a1a1a">b → <tspan font-weight="700" fill="#16a34a">01</tspan></text>
+                <text x="526" y="128" fill="#1a1a1a">c → <tspan font-weight="700" fill="#16a34a">000</tspan></text>
+                <text x="526" y="150" fill="#1a1a1a">d → <tspan font-weight="700" fill="#16a34a">001</tspan></text>
+            </g>
+        </svg>
 
         <p>Notice in this tree, no symbol is a prefix of another — every symbol sits at a <strong>leaf</strong>. To decode any bit string, simply walk down the tree: 0 means go left, 1 means go right, and when you hit a leaf you emit that symbol and jump back to the root. So <code>001|1|01|001</code> decodes unambiguously to <code>c a b d</code>.</p>
 
@@ -121,15 +255,73 @@ a → 1    b → 01    c → 000    d → 001</code></pre>
 
         <p><strong>Step 4:</strong> merge DEAC and B → the root. The finished tree:</p>
 
-        <pre><code>            (root)
-           0/    \1
-       DEAC       B          B → 1
-       0.65      0.35        D → 000
-      0/    \1               E → 001
-    DE       AC              A → 010
-   0/ \1    0/ \1            C → 011
-   D   E    A   C
- 0.15 0.16 0.17 0.17</code></pre>
+        <svg viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img" aria-label="Optimal Huffman tree constructed bottom-up for symbols D, E, A, C, and B">
+            <rect x="8" y="8" width="664" height="269" rx="10" fill="#fafaf8" stroke="#e5e5e0" stroke-width="1"/>
+            <!-- Edges -->
+            <line x1="275" y1="52" x2="188" y2="96" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="305" y1="52" x2="395" y2="96" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="172" y1="124" x2="108" y2="168" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="204" y1="124" x2="270" y2="168" stroke="#1a1a1a" stroke-width="1.8"/>
+            <!-- Leaves of DE -->
+            <line x1="94" y1="196" x2="54" y2="234" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="122" y1="196" x2="162" y2="234" stroke="#1a1a1a" stroke-width="1.8"/>
+            <!-- Leaves of AC -->
+            <line x1="256" y1="196" x2="216" y2="234" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="284" y1="196" x2="324" y2="234" stroke="#1a1a1a" stroke-width="1.8"/>
+
+            <!-- Edge labels 0 / 1 -->
+            <g font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">
+                <text x="220" y="70" fill="#2563eb">0</text>
+                <text x="360" y="70" fill="#dc2626">1</text>
+                <text x="128" y="144" fill="#2563eb">0</text>
+                <text x="244" y="144" fill="#dc2626">1</text>
+                <text x="64" y="216" fill="#2563eb">0</text>
+                <text x="148" y="216" fill="#dc2626">1</text>
+                <text x="224" y="216" fill="#2563eb">0</text>
+                <text x="308" y="216" fill="#dc2626">1</text>
+            </g>
+
+            <!-- Internal nodes -->
+            <rect x="242" y="26" width="96" height="28" rx="14" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="290" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">root (1.00)</text>
+
+            <rect x="136" y="96" width="104" height="28" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="188" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">DEAC (0.65)</text>
+
+            <rect x="64" y="168" width="88" height="28" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="108" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">DE (0.31)</text>
+
+            <rect x="226" y="168" width="88" height="28" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="270" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">AC (0.34)</text>
+
+            <!-- Leaf nodes -->
+            <rect x="357" y="96" width="78" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="396" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1e3a8a">B (0.35)</text>
+
+            <rect x="18" y="232" width="72" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="54" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">D (0.15)</text>
+
+            <rect x="126" y="232" width="72" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="162" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">E (0.16)</text>
+
+            <rect x="180" y="232" width="72" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="216" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">A (0.17)</text>
+
+            <rect x="288" y="232" width="72" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="324" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">C (0.17)</text>
+
+            <!-- Huffman Code summary box -->
+            <rect x="486" y="34" width="168" height="156" rx="8" fill="#ffffff" stroke="#d4d4d0" stroke-width="1.2"/>
+            <text x="570" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">Huffman Codes</text>
+            <line x1="502" y1="64" x2="638" y2="64" stroke="#e5e5e0" stroke-width="1"/>
+            <g font-family="JetBrains Mono, monospace" font-size="12.5">
+                <text x="518" y="86" fill="#1a1a1a">B → <tspan font-weight="700" fill="#16a34a">1</tspan></text>
+                <text x="518" y="108" fill="#1a1a1a">D → <tspan font-weight="700" fill="#16a34a">000</tspan></text>
+                <text x="518" y="130" fill="#1a1a1a">E → <tspan font-weight="700" fill="#16a34a">001</tspan></text>
+                <text x="518" y="152" fill="#1a1a1a">A → <tspan font-weight="700" fill="#16a34a">010</tspan></text>
+                <text x="518" y="174" fill="#1a1a1a">C → <tspan font-weight="700" fill="#16a34a">011</tspan></text>
+            </g>
+        </svg>
 
         <p>Expected length, using Observation 2 (or just counting depths):</p>
 

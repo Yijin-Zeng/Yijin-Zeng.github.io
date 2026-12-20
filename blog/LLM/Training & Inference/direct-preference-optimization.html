@@ -45,11 +45,38 @@
 
         <p>How DPO works?</p>
 
-        <pre><code>                          winning response (y_w)
-                         /
-Prompt (x) --> scored by human preference (could train a score model here as well)
-                         \
-                          losing response (y_l)</code></pre>
+        <svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="dpo1-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="dpo1-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#16a34a"/>
+                </marker>
+                <marker id="dpo1-r" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#dc2626"/>
+                </marker>
+            </defs>
+
+            <!-- Prompt (x) -->
+            <rect x="24" y="48" width="104" height="42" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="76" y="74" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">Prompt (x)</text>
+            <line x1="128" y1="69" x2="178" y2="69" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#dpo1-k)"/>
+
+            <!-- Human preference / score model -->
+            <rect x="182" y="44" width="212" height="50" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="288" y="66" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">Scored by human preference</text>
+            <text x="288" y="83" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#666">(or a trained score model)</text>
+
+            <!-- Branches to y_w and y_l -->
+            <polyline points="394,58 430,34 462,34" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#dpo1-g)"/>
+            <rect x="466" y="14" width="190" height="40" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="561" y="39" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">winning response (y_w)</text>
+
+            <polyline points="394,80 430,104 462,104" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#dpo1-r)"/>
+            <rect x="466" y="84" width="190" height="40" rx="4" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="561" y="109" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">losing response (y_l)</text>
+        </svg>
 
         <p>For each prompt, we generate two responses, one is preferred by human (winning) and one is the other (losing).
            The preferences can come from human directly, or come from a score model trained on human preferences labels.

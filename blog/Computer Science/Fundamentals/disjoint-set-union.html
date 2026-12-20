@@ -33,13 +33,46 @@
 
         <p>Imagine we have a map with many different locations where edges mean two locations are connected — you can commute between them. The question is: <strong>can we drive from location A to location B?</strong></p>
 
-        <pre><code>    Location 3
-   /           \
-Location 1     Location 4
-   \           /        \
-  Location 2        Location 6 --- Location 8
-       \           /
-      Location 7</code></pre>
+        <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img" aria-label="Graph of locations 1 through 8 showing connected components via roads">
+            <rect x="8" y="8" width="664" height="214" rx="10" fill="#fafaf8" stroke="#e5e5e0" stroke-width="1"/>
+            <!-- Component 1 edges -->
+            <line x1="92" y1="115" x2="215" y2="55" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="92" y1="115" x2="215" y2="175" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="215" y1="55" x2="345" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="215" y1="175" x2="345" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+            <!-- Edges from Location 4 to 7, 6, 5 -->
+            <line x1="345" y1="115" x2="465" y2="55" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="345" y1="115" x2="465" y2="115" stroke="#1a1a1a" stroke-width="2"/>
+            <line x1="345" y1="115" x2="465" y2="175" stroke="#1a1a1a" stroke-width="2"/>
+            <!-- Edge from Location 5 to 8 -->
+            <line x1="465" y1="175" x2="585" y2="175" stroke="#1a1a1a" stroke-width="2"/>
+            <!-- Nodes -->
+            <g font-family="Inter, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">
+                <rect x="44" y="99" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="92" y="119" fill="#1e3a8a">Location 1</text>
+
+                <rect x="167" y="39" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="215" y="59" fill="#1e3a8a">Location 3</text>
+
+                <rect x="167" y="159" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="215" y="179" fill="#1e3a8a">Location 2</text>
+
+                <rect x="297" y="99" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="345" y="119" fill="#1e3a8a">Location 4</text>
+
+                <rect x="417" y="39" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="465" y="59" fill="#1e3a8a">Location 7</text>
+
+                <rect x="417" y="99" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="465" y="119" fill="#1e3a8a">Location 6</text>
+
+                <rect x="417" y="159" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="465" y="179" fill="#1e3a8a">Location 5</text>
+
+                <rect x="537" y="159" width="96" height="32" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="585" y="179" fill="#1e3a8a">Location 8</text>
+            </g>
+        </svg>
 
         <h2>The Naive Solution</h2>
 
@@ -59,10 +92,29 @@ Location 1     Location 4
 
         <p>We initialize sets, each set with its root initialized as the location itself:</p>
 
-        <pre><code>Location 1    Location 2    ...    Location n
-
-Set 1: root → location 1    Set 2: root → location 2    ...    Set n: root → location n
-Size: 1                      Size: 1                     ...    Size: 1</code></pre>
+        <svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img" aria-label="DSU initialization with each location in its own singleton set of size 1">
+            <rect x="8" y="8" width="664" height="139" rx="10" fill="#fafaf8" stroke="#e5e5e0" stroke-width="1"/>
+            <!-- Card 1 -->
+            <rect x="26" y="24" width="176" height="106" rx="8" fill="#ffffff" stroke="#d4d4d0" stroke-width="1.2"/>
+            <rect x="54" y="34" width="120" height="28" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="114" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">Location 1</text>
+            <text x="114" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1a1a1a">Set 1: <tspan font-weight="500" fill="#2563eb">root → Loc 1</tspan></text>
+            <text x="114" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#666">Size: <tspan font-weight="600" fill="#16a34a">1</tspan></text>
+            <!-- Card 2 -->
+            <rect x="220" y="24" width="176" height="106" rx="8" fill="#ffffff" stroke="#d4d4d0" stroke-width="1.2"/>
+            <rect x="248" y="34" width="120" height="28" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="308" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">Location 2</text>
+            <text x="308" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1a1a1a">Set 2: <tspan font-weight="500" fill="#2563eb">root → Loc 2</tspan></text>
+            <text x="308" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#666">Size: <tspan font-weight="600" fill="#16a34a">1</tspan></text>
+            <!-- Ellipsis -->
+            <text x="432" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#666">...</text>
+            <!-- Card n -->
+            <rect x="468" y="24" width="186" height="106" rx="8" fill="#ffffff" stroke="#d4d4d0" stroke-width="1.2"/>
+            <rect x="501" y="34" width="120" height="28" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="561" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">Location n</text>
+            <text x="561" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1a1a1a">Set n: <tspan font-weight="500" fill="#2563eb">root → Loc n</tspan></text>
+            <text x="561" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#666">Size: <tspan font-weight="600" fill="#16a34a">1</tspan></text>
+        </svg>
 
         <p>Initially, every location is its own root — each forms a singleton set of size 1.</p>
 
@@ -102,14 +154,72 @@ else:
 
         <p>Visualize this:</p>
 
-        <pre><code>Before compression:           After compression:
-        root                          root
-       /  \                          / | | \
-      2    3            →           2  3 4  5
-     /
-    4
-   /
-  5</code></pre>
+        <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img" aria-label="Find with path compression flattening nodes 4 and 5 to point directly to root">
+            <defs>
+                <marker id="dsu2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1a1a1a"/>
+                </marker>
+                <marker id="dsu2-red-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#dc2626"/>
+                </marker>
+            </defs>
+            <rect x="8" y="8" width="664" height="249" rx="10" fill="#fafaf8" stroke="#e5e5e0" stroke-width="1"/>
+            <!-- Titles -->
+            <text x="160" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#1a1a1a">Before compression</text>
+            <text x="515" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#16a34a">After compression</text>
+
+            <!-- Left tree: root -> 2, 3; 2 -> 4 -> 5 -->
+            <line x1="145" y1="80" x2="105" y2="118" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="175" y1="80" x2="215" y2="118" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="92" y1="142" x2="68" y2="176" stroke="#999" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <line x1="56" y1="202" x2="40" y2="226" stroke="#999" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <!-- Red compression curves pointing back to root -->
+            <path d="M 74 176 Q 112 150 144 84" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#dsu2-red-arrow)"/>
+            <path d="M 52 228 Q 145 190 158 88" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#dsu2-red-arrow)"/>
+
+            <rect x="132" y="54" width="56" height="28" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="160" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">root</text>
+
+            <circle cx="98" cy="130" r="15" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="98" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">2</text>
+
+            <circle cx="222" cy="130" r="15" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="222" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">3</text>
+
+            <circle cx="62" cy="190" r="15" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="62" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#991b1b">4</text>
+
+            <circle cx="36" cy="238" r="15" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="36" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#991b1b">5</text>
+
+            <text x="148" y="232" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#dc2626">Find(5) compresses path</text>
+
+            <!-- Center transition arrow -->
+            <line x1="292" y1="135" x2="348" y2="135" stroke="#1a1a1a" stroke-width="2" marker-end="url(#dsu2-arrow)"/>
+
+            <!-- Right tree: root -> 2, 3, 4, 5 directly -->
+            <line x1="496" y1="82" x2="410" y2="144" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="508" y1="82" x2="480" y2="144" stroke="#1a1a1a" stroke-width="1.8"/>
+            <line x1="522" y1="82" x2="550" y2="144" stroke="#16a34a" stroke-width="2"/>
+            <line x1="534" y1="82" x2="620" y2="144" stroke="#16a34a" stroke-width="2"/>
+
+            <rect x="487" y="54" width="56" height="28" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="515" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1e3a8a">root</text>
+
+            <circle cx="410" cy="160" r="16" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="410" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">2</text>
+
+            <circle cx="480" cy="160" r="16" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="480" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1a1a1a">3</text>
+
+            <circle cx="550" cy="160" r="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="550" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#166534">4</text>
+
+            <circle cx="620" cy="160" r="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="620" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#166534">5</text>
+
+            <text x="515" y="210" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#166534">Every visited node now points directly to root</text>
+        </svg>
 
         <p>The next time we query any of these nodes, we reach the root in one hop instead of traversing the whole chain. This dramatically speeds up future queries.</p>
 

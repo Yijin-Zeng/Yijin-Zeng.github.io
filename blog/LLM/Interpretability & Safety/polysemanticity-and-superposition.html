@@ -74,13 +74,60 @@
 
         <p>The architecture looks like this:</p>
 
-        <pre><code>Contextual embedding       MLP Layer 1        MLP Layer 2         Output
-of last token               (expand)           (contract)
-from transformer block
+        <svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:780px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="ps1-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="ps1-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
 
-     X([size 4096]) ----> [dimension 16384] --> [dimension 4096] -----> Output([size 4096])-->
-     |                                                                   |
-     |_____________________ residual connection _________________________|</code></pre>
+            <!-- Top labels -->
+            <text x="80" y="24" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#666">Contextual embedding</text>
+            <text x="80" y="39" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#666">of last token</text>
+
+            <text x="275" y="24" text-anchor="middle" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">MLP Layer 1</text>
+            <text x="275" y="39" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#666">(expand)</text>
+
+            <text x="470" y="24" text-anchor="middle" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">MLP Layer 2</text>
+            <text x="470" y="39" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#666">(contract)</text>
+
+            <text x="695" y="34" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#666">Output</text>
+
+            <!-- Main flow -->
+            <rect x="24" y="58" width="112" height="44" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="80" y="85" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">X (4096)</text>
+
+            <line x1="136" y1="80" x2="196" y2="80" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ps1-k)"/>
+
+            <rect x="200" y="54" width="150" height="52" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="275" y="77" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">dim 16,384</text>
+            <text x="275" y="95" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#2563eb">(key)</text>
+
+            <line x1="350" y1="80" x2="396" y2="80" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ps1-k)"/>
+
+            <rect x="400" y="54" width="140" height="52" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="470" y="77" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">dim 4096</text>
+            <text x="470" y="95" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#16a34a">(value)</text>
+
+            <line x1="540" y1="80" x2="578" y2="80" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ps1-k)"/>
+
+            <!-- Residual addition circle -->
+            <circle cx="592" cy="80" r="11" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <line x1="586" y1="80" x2="598" y2="80" stroke="#1a1a1a" stroke-width="1.4"/>
+            <line x1="592" y1="74" x2="592" y2="86" stroke="#1a1a1a" stroke-width="1.4"/>
+
+            <line x1="603" y1="80" x2="634" y2="80" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#ps1-k)"/>
+
+            <rect x="638" y="58" width="118" height="44" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="697" y="85" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">Output (4096)</text>
+
+            <!-- Residual connection underneath -->
+            <polyline points="164,80 164,148 592,148 592,94" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ps1-b)"/>
+            <text x="378" y="168" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">residual connection</text>
+        </svg>
 
         <p>Observations about this architecture:</p>
         <ul>

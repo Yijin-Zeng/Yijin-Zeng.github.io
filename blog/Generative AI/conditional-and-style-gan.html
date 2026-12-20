@@ -34,12 +34,51 @@
         <p>Once a GAN is trained, we can sample $z \sim \mathcal{N}(0, I)$, pass it through the generator, and get a high quality image. What we <strong>cannot</strong> do is control what image we get.
            Suppose we trained on images of animals and now we want a dog. The only option is to keep sampling $z$ until one of the outputs happens to be a dog. That's inefficient, and it's the problem this note works through.</p>
 
-        <pre><code>                                        x_i (real image)
-                                            \
-z_i --> [ g(z; θ) ] --> x*_i  --------> [ f(x; φ) ] --> P(x is real)
- |                    (generated image,
-latent variable,       cannot control it)
-~ N(0, I)</code></pre>
+        <svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:760px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="csg1-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="csg1-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#16a34a"/>
+                </marker>
+            </defs>
+
+            <!-- Real image branch -->
+            <rect x="330" y="16" width="136" height="34" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="398" y="38" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#16a34a">x_i (real image)</text>
+            <polyline points="466,33 526,33 526,68" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#csg1-g)"/>
+
+            <!-- Latent z_i -->
+            <rect x="20" y="76" width="70" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="55" y="101" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">z_i</text>
+            <text x="55" y="134" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#666">latent ~ N(0, I)</text>
+
+            <line x1="90" y1="96" x2="140" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg1-k)"/>
+
+            <!-- Generator -->
+            <rect x="144" y="72" width="120" height="48" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="204" y="101" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">g(z; θ)</text>
+
+            <line x1="264" y1="96" x2="326" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg1-k)"/>
+
+            <!-- x*_i -->
+            <rect x="330" y="76" width="84" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="372" y="101" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">x*_i</text>
+            <text x="372" y="134" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#dc2626">generated image,</text>
+            <text x="372" y="149" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#dc2626">cannot control it</text>
+
+            <line x1="414" y1="96" x2="474" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg1-k)"/>
+
+            <!-- Discriminator -->
+            <rect x="478" y="72" width="120" height="48" rx="4" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="538" y="101" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">f(x; φ)</text>
+
+            <line x1="598" y1="96" x2="634" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg1-k)"/>
+
+            <rect x="638" y="76" width="106" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="691" y="101" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">P(x is real)</text>
+        </svg>
 
         <h2>Why Can't Each Dimension of $z$ Control One Thing?</h2>
         <p>In a standard GAN, why doesn't each feature of $z$ just control one part of the image — say $z_1$ for color, $z_2$ for background, and so on? If that were true, controlling generation would be trivial.</p>
@@ -51,22 +90,102 @@ latent variable,       cannot control it)
 
         <p>One nice property survives, though: the latent space in a GAN is <strong>smooth</strong>. Interpolate between two latent codes and the image morphs smoothly:</p>
 
-        <pre><code>z₁ --> generator --> image A
- |
- z' --> generator --> smooth change from A to B   (latent space interpolation)
- |
-z₂ --> generator --> image B</code></pre>
+        <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="csg2-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="csg2-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
+
+            <!-- Latent interpolation axis on left -->
+            <line x1="76" y1="36" x2="76" y2="148" stroke="#2563eb" stroke-width="1.8"/>
+            <circle cx="76" cy="36" r="5" fill="#1a1a1a"/>
+            <text x="58" y="40" text-anchor="end" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">z₁</text>
+            <circle cx="76" cy="92" r="5" fill="#2563eb"/>
+            <text x="58" y="96" text-anchor="end" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">z'</text>
+            <circle cx="76" cy="148" r="5" fill="#1a1a1a"/>
+            <text x="58" y="152" text-anchor="end" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">z₂</text>
+
+            <!-- Row 1: z1 -> generator -> image A -->
+            <line x1="84" y1="36" x2="176" y2="36" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg2-k)"/>
+            <rect x="180" y="18" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="240" y="41" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">generator</text>
+            <line x1="300" y1="36" x2="366" y2="36" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg2-k)"/>
+            <rect x="370" y="18" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="430" y="41" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">image A</text>
+
+            <!-- Row 2: z' -> generator -> smooth transition -->
+            <line x1="84" y1="92" x2="176" y2="92" stroke="#2563eb" stroke-width="1.5" marker-end="url(#csg2-b)"/>
+            <rect x="180" y="74" width="120" height="36" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="240" y="97" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">generator</text>
+            <line x1="300" y1="92" x2="366" y2="92" stroke="#2563eb" stroke-width="1.5" marker-end="url(#csg2-b)"/>
+            <rect x="370" y="74" width="280" height="36" rx="4" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="510" y="97" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">smooth change from A to B</text>
+
+            <!-- Row 3: z2 -> generator -> image B -->
+            <line x1="84" y1="148" x2="176" y2="148" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg2-k)"/>
+            <rect x="180" y="130" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="240" y="153" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">generator</text>
+            <line x1="300" y1="148" x2="366" y2="148" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg2-k)"/>
+            <rect x="370" y="130" width="120" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="430" y="153" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">image B</text>
+
+            <text x="510" y="132" text-anchor="start" font-size="11.5" font-family="Inter, sans-serif" fill="#666">(latent space interpolation)</text>
+        </svg>
 
         <p>But because features are highly entangled, changing <strong>one component</strong> of $z$ changes <strong>many parts</strong> of the image at once. Smooth, yes. Controllable, no.</p>
 
         <h2>Conditional GAN: Just Tell It What You Want</h2>
         <p>The most direct fix is to pass the desired attribute in explicitly. Alongside $z_i$, we feed the generator an attribute vector $c_i$ — e.g. a class embedding. If we want a cat, we pass the embedding for the cat category.</p>
 
-        <pre><code>z_i, c_i --> [ g(z, c; θ) ] --> (x*_i, c_i) --> [ f(x, c; φ) ] --> P(pair (x, c) is real)
-                                                     ^
-                                       real pairs (x_j, c_j) also fed in:
-                                       a real image of a cat always comes
-                                       with the attribute vector for cat</code></pre>
+        <svg viewBox="0 0 800 185" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:800px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="csg3-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="csg3-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#16a34a"/>
+                </marker>
+            </defs>
+
+            <!-- Real pairs (top) -->
+            <rect x="316" y="14" width="134" height="34" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="383" y="36" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#16a34a">real pair (x_j, c_j)</text>
+            <polyline points="450,31 536,31 536,68" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#csg3-g)"/>
+            <text x="550" y="34" text-anchor="start" font-size="11" font-family="Inter, sans-serif" fill="#16a34a">e.g. cat photo + "cat" attribute</text>
+
+            <!-- (z_i, c_i) -->
+            <rect x="20" y="76" width="84" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="62" y="101" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">z_i, c_i</text>
+
+            <line x1="104" y1="96" x2="146" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg3-k)"/>
+
+            <!-- Generator g(z, c; theta) -->
+            <rect x="150" y="72" width="130" height="48" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="215" y="101" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">g(z, c; θ)</text>
+
+            <line x1="280" y1="96" x2="322" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg3-k)"/>
+
+            <!-- (x*_i, c_i) -->
+            <rect x="326" y="76" width="102" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="377" y="101" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">(x*_i, c_i)</text>
+
+            <line x1="428" y1="96" x2="470" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg3-k)"/>
+
+            <!-- Discriminator f(x, c; phi) -->
+            <rect x="474" y="72" width="130" height="48" rx="4" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="539" y="101" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">f(x, c; φ)</text>
+
+            <line x1="604" y1="96" x2="642" y2="96" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg3-k)"/>
+
+            <rect x="646" y="76" width="138" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="715" y="101" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">P(pair (x, c) is real)</text>
+
+            <text x="400" y="154" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#666">Discriminator judges the joint pair (x, c), forcing the image to match attribute c</text>
+        </svg>
 
         <p>The key change is on the discriminator side: it no longer judges the image alone, it judges the <strong>pair</strong> $(x, c)$. A realistic image of a dog paired with the attribute vector for cat comes from a different joint distribution than real pairs — so the discriminator can catch it. Now the generator has to produce an image that is not just realistic, but <strong>realistic and consistent with the given attribute</strong>.</p>
 
@@ -81,29 +200,144 @@ z₂ --> generator --> image B</code></pre>
             <li>a uniform distribution $U[0, 1]$ — this could end up controlling, say, rotation angle.</li>
         </ul>
 
-        <pre><code>(z_i, c_i) --> [ g(z, c; θ) ] --> x*_i --> [ f(x; φ) ] --> P(x is real)
-                                                       --> estimate c_i  (reconstruct c)</code></pre>
+        <svg viewBox="0 0 760 140" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:760px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="csg4-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="csg4-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
+
+            <!-- (z_i, c_i) -->
+            <rect x="20" y="50" width="84" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="62" y="75" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">(z_i, c_i)</text>
+            <text x="62" y="108" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#666">c_i drawn randomly</text>
+
+            <line x1="104" y1="70" x2="146" y2="70" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg4-k)"/>
+
+            <!-- Generator -->
+            <rect x="150" y="46" width="126" height="48" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="213" y="75" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">g(z, c; θ)</text>
+
+            <line x1="276" y1="70" x2="318" y2="70" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg4-k)"/>
+
+            <!-- x*_i -->
+            <rect x="322" y="50" width="70" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="357" y="75" text-anchor="middle" font-size="13" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">x*_i</text>
+
+            <line x1="392" y1="70" x2="434" y2="70" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg4-k)"/>
+
+            <!-- Discriminator -->
+            <rect x="438" y="46" width="112" height="48" rx="4" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.6"/>
+            <text x="494" y="75" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">f(x; φ)</text>
+
+            <!-- Two heads -->
+            <polyline points="550,60 582,36 604,36" fill="none" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg4-k)"/>
+            <rect x="608" y="18" width="132" height="34" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="674" y="40" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">P(x is real)</text>
+
+            <polyline points="550,80 582,104 604,104" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#csg4-b)"/>
+            <rect x="608" y="86" width="132" height="34" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="674" y="108" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">estimate c_i (reconstruct)</text>
+        </svg>
 
         <p>The discriminator gets a second job: <strong>reconstruct the random vector $c$ from the generated image</strong>, and both the generator and discriminator minimize this reconstruction loss. This is the clever part: because $c$ needs to be reconstructed, the generator is <strong>forced to encode important information into the image</strong> so that $c$ can be recovered from it — things like class, style, posture. Meanwhile $z$ ends up deciding the unimportant features. Nobody told the model what $c$ should mean; the training objective made it mean something.</p>
 
         <h2>Style GAN: Restructure the Generator Itself</h2>
         <p>StyleGAN goes further and redesigns the generator around controllability. Three ingredients:</p>
 
-        <pre><code>            noise 4x4x1        noise 4x4x1        noise 8x8x1
-            x learnable        x learnable        x learnable
-            scaling (1x1x512)  scaling            scaling
-                 |                  |                  |
-trainable        v                  v                  v
-constant --> [4x4x512] --------> [4x4x512] ------> [8x8x512] --> ... --> image
-input            ^                  ^                  ^
-                 | scale+offset     | scale+offset     | scale+offset
-                 | per channel      | per channel      | per channel
-              (1x1x1024)         (1x1x1024)         (1x1x1024)
-                 |                  |                  |
-              wM₁+b₁             wM₂+b₂             wM₃+b₃   (linear transforms)
-                 \__________________|__________________/
-                                    |
-        z ~ N(0,I) --> dense layers (e.g. 7) --> w (1x1x512, "intermediate variable")</code></pre>
+        <svg viewBox="0 0 860 350" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:860px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="csg5-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="csg5-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+                <marker id="csg5-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#16a34a"/>
+                </marker>
+            </defs>
+
+            <!-- Top noise injections -->
+            <rect x="190" y="16" width="124" height="44" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="252" y="34" text-anchor="middle" font-size="11" font-weight="500" font-family="Inter, sans-serif" fill="#16a34a">noise 4×4×1</text>
+            <text x="252" y="50" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#666">× learnable (1×1×512)</text>
+            <line x1="252" y1="60" x2="252" y2="108" stroke="#16a34a" stroke-width="1.5" marker-end="url(#csg5-g)"/>
+
+            <rect x="372" y="16" width="124" height="44" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="434" y="34" text-anchor="middle" font-size="11" font-weight="500" font-family="Inter, sans-serif" fill="#16a34a">noise 4×4×1</text>
+            <text x="434" y="50" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#666">× learnable scaling</text>
+            <line x1="434" y1="60" x2="434" y2="108" stroke="#16a34a" stroke-width="1.5" marker-end="url(#csg5-g)"/>
+
+            <rect x="554" y="16" width="124" height="44" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="616" y="34" text-anchor="middle" font-size="11" font-weight="500" font-family="Inter, sans-serif" fill="#16a34a">noise 8×8×1</text>
+            <text x="616" y="50" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#666">× learnable scaling</text>
+            <line x1="616" y1="60" x2="616" y2="108" stroke="#16a34a" stroke-width="1.5" marker-end="url(#csg5-g)"/>
+
+            <!-- Synthesis backbone -->
+            <rect x="20" y="112" width="120" height="44" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="80" y="131" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">trainable</text>
+            <text x="80" y="147" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">constant input</text>
+
+            <line x1="140" y1="134" x2="198" y2="134" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg5-k)"/>
+
+            <rect x="202" y="112" width="100" height="44" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="252" y="139" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">4×4×512</text>
+
+            <line x1="302" y1="134" x2="380" y2="134" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg5-k)"/>
+
+            <rect x="384" y="112" width="100" height="44" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="434" y="139" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">4×4×512</text>
+
+            <line x1="484" y1="134" x2="562" y2="134" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg5-k)"/>
+
+            <rect x="566" y="112" width="100" height="44" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.6"/>
+            <text x="616" y="139" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">8×8×512</text>
+
+            <line x1="666" y1="134" x2="704" y2="134" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg5-k)"/>
+            <text x="726" y="138" text-anchor="middle" font-size="15" font-family="Inter, sans-serif" fill="#666">…</text>
+            <line x1="748" y1="134" x2="778" y2="134" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg5-k)"/>
+
+            <rect x="782" y="114" width="64" height="40" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="814" y="139" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">image</text>
+
+            <!-- Style modulation (AdaIN) arrows from w -->
+            <line x1="252" y1="216" x2="252" y2="160" stroke="#2563eb" stroke-width="1.5" marker-end="url(#csg5-b)"/>
+            <text x="252" y="232" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">wM₁ + b₁</text>
+            <text x="260" y="186" text-anchor="start" font-size="10" font-family="Inter, sans-serif" fill="#666">scale+offset</text>
+            <text x="260" y="198" text-anchor="start" font-size="10" font-family="Inter, sans-serif" fill="#666">(1×1×1024)</text>
+
+            <line x1="434" y1="216" x2="434" y2="160" stroke="#2563eb" stroke-width="1.5" marker-end="url(#csg5-b)"/>
+            <text x="434" y="232" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">wM₂ + b₂</text>
+            <text x="442" y="186" text-anchor="start" font-size="10" font-family="Inter, sans-serif" fill="#666">scale+offset</text>
+            <text x="442" y="198" text-anchor="start" font-size="10" font-family="Inter, sans-serif" fill="#666">(1×1×1024)</text>
+
+            <line x1="616" y1="216" x2="616" y2="160" stroke="#2563eb" stroke-width="1.5" marker-end="url(#csg5-b)"/>
+            <text x="616" y="232" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">wM₃ + b₃</text>
+            <text x="624" y="186" text-anchor="start" font-size="10" font-family="Inter, sans-serif" fill="#666">scale+offset</text>
+            <text x="624" y="198" text-anchor="start" font-size="10" font-family="Inter, sans-serif" fill="#666">(1×1×1024)</text>
+
+            <!-- Distribution bus from w -->
+            <polyline points="252,240 252,262 616,262 616,240" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+            <line x1="434" y1="240" x2="434" y2="288" stroke="#2563eb" stroke-width="1.4"/>
+
+            <!-- Mapping network at bottom -->
+            <rect x="64" y="290" width="96" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="112" y="315" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">z ~ N(0, I)</text>
+
+            <line x1="160" y1="310" x2="196" y2="310" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg5-k)"/>
+
+            <rect x="200" y="290" width="144" height="40" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="272" y="315" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">dense layers (e.g. 7)</text>
+
+            <line x1="344" y1="310" x2="380" y2="310" stroke="#2563eb" stroke-width="1.5" marker-end="url(#csg5-b)"/>
+
+            <rect x="384" y="290" width="166" height="40" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="467" y="315" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">w (1×1×512, style)</text>
+        </svg>
 
         <ul>
             <li><strong>Style</strong>: the latent $z \sim \mathcal{N}(0, I)$ is first mapped through a stack of dense layers (e.g. 7) into an <strong>intermediate variable $w$</strong>. At every resolution level, a linear transform $wM + b$ turns $w$ into per-channel scale and offset values that modulate the feature maps.</li>
@@ -119,13 +353,61 @@ input            ^                  ^                  ^
 
         <p>After training, we can actually edit $w$ to control the output. How do we find, say, the component of $w$ that controls gender? Empirically:</p>
 
-        <pre><code>z₁ ... zₙ --> generator --> images of male    --> w₁ ... wₙ
-                        --> images of female  --> w*₁ ... w*ₙ
+        <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:700px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="csg6-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="csg6-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
 
-gender vector  w̃ = w̄ - w̄*     (difference of averages)
+            <!-- Top: collecting w averages -->
+            <rect x="30" y="34" width="84" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="72" y="57" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">z₁ … zₙ</text>
+            <line x1="114" y1="52" x2="154" y2="52" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#csg6-k)"/>
 
-w        --> generator --> an image of a female
-w + w̃   --> generator --> an image of a male     (operation in latent space)</code></pre>
+            <rect x="158" y="34" width="104" height="36" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="210" y="57" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">generator</text>
+
+            <polyline points="262,44 294,28 316,28" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#csg6-k)"/>
+            <rect x="320" y="12" width="136" height="32" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="388" y="33" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">images of male</text>
+            <line x1="456" y1="28" x2="496" y2="28" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#csg6-k)"/>
+            <rect x="500" y="12" width="150" height="32" rx="4" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="575" y="33" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">w₁ … wₙ (avg w̄)</text>
+
+            <polyline points="262,60 294,76 316,76" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#csg6-k)"/>
+            <rect x="320" y="60" width="136" height="32" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="388" y="81" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">images of female</text>
+            <line x1="456" y1="76" x2="496" y2="76" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#csg6-k)"/>
+            <rect x="500" y="60" width="150" height="32" rx="4" fill="rgba(220,38,38,0.06)" stroke="#dc2626" stroke-width="1.4"/>
+            <text x="575" y="81" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#dc2626">w*₁ … w*ₙ (avg w̄*)</text>
+
+            <!-- Gender vector formula -->
+            <rect x="190" y="112" width="320" height="34" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="350" y="134" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">gender direction:  w̃ = w̄ − w̄*</text>
+
+            <!-- Bottom: applying w + w~ -->
+            <rect x="90" y="162" width="104" height="34" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="142" y="184" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">w</text>
+            <line x1="194" y1="179" x2="254" y2="179" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#csg6-k)"/>
+            <rect x="258" y="162" width="116" height="34" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="316" y="184" text-anchor="middle" font-size="12.5" font-family="Inter, sans-serif" fill="#1a1a1a">generator</text>
+            <line x1="374" y1="179" x2="434" y2="179" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#csg6-k)"/>
+            <rect x="438" y="162" width="168" height="34" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="522" y="184" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1a1a1a">image of a female</text>
+
+            <rect x="90" y="206" width="104" height="34" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="142" y="228" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">w + w̃</text>
+            <line x1="194" y1="223" x2="254" y2="223" stroke="#16a34a" stroke-width="1.5" marker-end="url(#csg6-b)"/>
+            <rect x="258" y="206" width="116" height="34" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="316" y="228" text-anchor="middle" font-size="12.5" font-family="Inter, sans-serif" fill="#1a1a1a">generator</text>
+            <line x1="374" y1="223" x2="434" y2="223" stroke="#16a34a" stroke-width="1.5" marker-end="url(#csg6-b)"/>
+            <rect x="438" y="206" width="168" height="34" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="522" y="228" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#16a34a">image of a male</text>
+        </svg>
 
         <p>This simple <strong>vector arithmetic in latent space</strong> works: average the $w$'s of male images, subtract the average of female images, and the result is a direction you can add to any $w$ to change gender.</p>
 

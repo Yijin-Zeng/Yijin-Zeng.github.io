@@ -57,7 +57,49 @@
 
         <p>Click-through rate (CTR) model: we can train a model to predict CTR using the items given an impression:</p>
 
-        <pre><code>context info, user info, product info, display position info, match score  →  model  →  P(click | impression)</code></pre>
+        <svg viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:740px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="ltr1-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="ltr1-b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+                </marker>
+            </defs>
+
+            <!-- Feature pills on the left -->
+            <rect x="20" y="10" width="164" height="24" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="102" y="26" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#1a1a1a">context info</text>
+
+            <rect x="20" y="40" width="164" height="24" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="102" y="56" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#1a1a1a">user info</text>
+
+            <rect x="20" y="70" width="164" height="24" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="102" y="86" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#1a1a1a">product info</text>
+
+            <rect x="20" y="100" width="164" height="24" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="102" y="116" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#1a1a1a">display position info</text>
+
+            <rect x="20" y="130" width="164" height="24" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="102" y="146" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#1a1a1a">match score</text>
+
+            <!-- Converging lines -->
+            <line x1="184" y1="22" x2="274" y2="82" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="184" y1="52" x2="274" y2="82" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="184" y1="82" x2="274" y2="82" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ltr1-k)"/>
+            <line x1="184" y1="112" x2="274" y2="82" stroke="#1a1a1a" stroke-width="1.2"/>
+            <line x1="184" y1="142" x2="274" y2="82" stroke="#1a1a1a" stroke-width="1.2"/>
+
+            <!-- Model box -->
+            <rect x="280" y="58" width="140" height="48" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="350" y="87" text-anchor="middle" font-size="13.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">CTR Model</text>
+
+            <line x1="420" y1="82" x2="496" y2="82" stroke="#2563eb" stroke-width="1.6" marker-end="url(#ltr1-b)"/>
+
+            <!-- Output probability -->
+            <rect x="500" y="58" width="210" height="48" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.6"/>
+            <text x="605" y="87" text-anchor="middle" font-size="13" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">P(click | impression)</text>
+        </svg>
 
         <p>Similarly, we can train a conversion rate model using the items clicked: $P(\text{conversion} \mid \text{click})$. Then we can compute the score for an item as:</p>
 
@@ -72,10 +114,41 @@
 
         <p>To train listwise or pairwise models, we need to score each item, e.g.:</p>
 
-        <pre><code>purchase   → score 4
-add to cart → score 3
-click       → score 2
-dwell       → score 1</code></pre>
+        <svg viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:540px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="ltr2-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+            </defs>
+
+            <!-- Engagement relevance ladder -->
+            <rect x="36" y="14" width="150" height="28" rx="4" fill="rgba(22,163,74,0.12)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="111" y="33" text-anchor="middle" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">purchase</text>
+            <line x1="186" y1="28" x2="264" y2="28" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ltr2-k)"/>
+            <rect x="268" y="14" width="106" height="28" rx="4" fill="none" stroke="#16a34a" stroke-width="1.4"/>
+            <text x="321" y="33" text-anchor="middle" font-size="12.5" font-weight="600" font-family="JetBrains Mono, monospace" fill="#16a34a">score 4</text>
+
+            <rect x="36" y="50" width="150" height="28" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="111" y="69" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#2563eb">add to cart</text>
+            <line x1="186" y1="64" x2="264" y2="64" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ltr2-k)"/>
+            <rect x="268" y="50" width="106" height="28" rx="4" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="321" y="69" text-anchor="middle" font-size="12.5" font-weight="500" font-family="JetBrains Mono, monospace" fill="#2563eb">score 3</text>
+
+            <rect x="36" y="86" width="150" height="28" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="111" y="105" text-anchor="middle" font-size="12.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">click</text>
+            <line x1="186" y1="100" x2="264" y2="100" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ltr2-k)"/>
+            <rect x="268" y="86" width="106" height="28" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="321" y="105" text-anchor="middle" font-size="12.5" font-family="JetBrains Mono, monospace" fill="#1a1a1a">score 2</text>
+
+            <rect x="36" y="122" width="150" height="28" rx="4" fill="none" stroke="#999" stroke-width="1.4"/>
+            <text x="111" y="141" text-anchor="middle" font-size="12.5" font-family="Inter, sans-serif" fill="#666">dwell</text>
+            <line x1="186" y1="136" x2="264" y2="136" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#ltr2-k)"/>
+            <rect x="268" y="122" width="106" height="28" rx="4" fill="none" stroke="#999" stroke-width="1.4"/>
+            <text x="321" y="141" text-anchor="middle" font-size="12.5" font-family="JetBrains Mono, monospace" fill="#666">score 1</text>
+
+            <text x="410" y="76" text-anchor="start" font-size="11.5" font-family="Inter, sans-serif" fill="#666">stronger user intent</text>
+            <text x="410" y="92" text-anchor="start" font-size="11.5" font-family="Inter, sans-serif" fill="#666">→ higher label score</text>
+        </svg>
 
         <p>Then we can scale the score by the location of each item. E.g. if both item 1 and item 2 are clicked, but item 1 is ranked on top, we give item 2 a higher score -- getting a click while ranked lower is a stronger signal than getting a click while ranked on top.</p>
 

@@ -96,9 +96,25 @@ user: [user query]</code></pre>
 
         <h3>3.1 Fixed-Size Sliding Window</h3>
         <p>The simplest method: split the document into fixed-size windows (possibly with overlap).</p>
-        <pre><code>|---- chunk 1 ----|
-          |---- chunk 2 ----|
-                    |---- chunk 3 ----|  ...</code></pre>
+        <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:680px; display:block; margin:0 auto 28px;" role="img">
+            <!-- Staggered overlapping chunks -->
+            <rect x="30" y="16" width="240" height="26" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="150" y="34" text-anchor="middle" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">chunk 1</text>
+
+            <rect x="190" y="48" width="240" height="26" rx="4" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="310" y="66" text-anchor="middle" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">chunk 2</text>
+
+            <rect x="350" y="80" width="240" height="26" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="470" y="98" text-anchor="middle" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">chunk 3</text>
+
+            <!-- Overlap shaded bands -->
+            <rect x="190" y="16" width="80" height="58" fill="rgba(220,38,38,0.07)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+            <rect x="350" y="48" width="80" height="58" fill="rgba(220,38,38,0.07)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2"/>
+            <text x="230" y="12" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#dc2626">overlap</text>
+            <text x="390" y="12" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#dc2626">overlap</text>
+
+            <text x="616" y="98" text-anchor="start" font-size="16" font-family="Inter, sans-serif" fill="#666">. . .</text>
+        </svg>
         <blockquote>Problem: breaks logical chains of thought. A sentence or argument may be split across two chunks.</blockquote>
 
         <h3>3.2 Split by Structure</h3>
@@ -114,13 +130,45 @@ user: [user query]</code></pre>
             <li>Plot similarities and <strong>split where similarity drops suddenly</strong> -- this indicates a topic shift.</li>
         </ol>
 
-        <pre><code>Similarity
-  |  x  x
-  |       x  x  x
-  |                x     &lt;-- sudden drop = split here
-  |                  x
-  +------------------------
-    S1 S2 S3 S4 S5 S6 S7</code></pre>
+        <svg viewBox="0 0 600 225" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:600px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="rag2-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+                <marker id="rag2-r" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#dc2626"/>
+                </marker>
+            </defs>
+
+            <!-- Axes -->
+            <line x1="70" y1="180" x2="520" y2="180" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#rag2-k)"/>
+            <line x1="88" y1="194" x2="88" y2="26" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#rag2-k)"/>
+            <text x="88" y="16" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">Similarity</text>
+
+            <!-- X labels S1..S7 -->
+            <text x="130" y="198" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#666">S1</text>
+            <text x="184" y="198" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#666">S2</text>
+            <text x="238" y="198" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#666">S3</text>
+            <text x="292" y="198" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#666">S4</text>
+            <text x="346" y="198" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#666">S5</text>
+            <text x="400" y="198" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#666">S6</text>
+            <text x="454" y="198" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="#666">S7</text>
+
+            <!-- Polyline + scatter points -->
+            <polyline points="130,52 184,56 238,72 292,68 346,74 400,138 454,154" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <circle cx="130" cy="52" r="4.5" fill="#2563eb"/>
+            <circle cx="184" cy="56" r="4.5" fill="#2563eb"/>
+            <circle cx="238" cy="72" r="4.5" fill="#2563eb"/>
+            <circle cx="292" cy="68" r="4.5" fill="#2563eb"/>
+            <circle cx="346" cy="74" r="4.5" fill="#2563eb"/>
+            <circle cx="400" cy="138" r="5" fill="#dc2626"/>
+            <circle cx="454" cy="154" r="4.5" fill="#2563eb"/>
+
+            <!-- Red dashed split line at S6 -->
+            <line x1="373" y1="36" x2="373" y2="180" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <line x1="428" y1="112" x2="407" y2="132" stroke="#dc2626" stroke-width="1.4" marker-end="url(#rag2-r)"/>
+            <text x="434" y="112" text-anchor="start" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">sudden drop = split here</text>
+        </svg>
 
         <p>This preserves semantic coherence within each chunk while placing boundaries at natural topic transitions.</p>
 
@@ -177,19 +225,104 @@ user: [user query]</code></pre>
             <li><strong>The Final Answer</strong>: steps 2-4 repeats until $q$ hits the local minimum on Layer 0. Because Layer 0 contains all the data, the closest nodes in the final ef list are returned as Top-K retrieved chunks.</li>
         </ol>
 
-        <pre><code>Example (n=10 vectors, M=2 neighbors, ef=2 search size):
+        <svg viewBox="0 0 780 315" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:780px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="rag3-k" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#1a1a1a"/>
+                </marker>
+                <marker id="rag3-b" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#2563eb"/>
+                </marker>
+                <marker id="rag3-r" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                    <polygon points="0 0, 7 2.5, 0 5" fill="#dc2626"/>
+                </marker>
+            </defs>
 
-Layer 3:  V1 ------> V2          (sparse: only 2 nodes)
-              query enters here, compares d(q,V1) and d(q,V2)
+            <!-- Layer bands -->
+            <rect x="20" y="14" width="740" height="58" rx="4" fill="rgba(37,99,235,0.03)" stroke="#e8e8e4" stroke-width="1"/>
+            <text x="34" y="47" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">Layer 3</text>
 
-Layer 2:  V1 ----> V2 ----> V3   (slightly denser)
-              check neighbors, find closest
+            <rect x="20" y="88" width="740" height="58" rx="4" fill="rgba(37,99,235,0.03)" stroke="#e8e8e4" stroke-width="1"/>
+            <text x="34" y="121" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">Layer 2</text>
 
-Layer 1:  V1  V2  V3  V4  V5  V6 (denser)
-              more candidates to compare
+            <rect x="20" y="162" width="740" height="58" rx="4" fill="rgba(37,99,235,0.03)" stroke="#e8e8e4" stroke-width="1"/>
+            <text x="34" y="195" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#1a1a1a">Layer 1</text>
 
-Layer 0:  V1  V2  V3  V4  V5  V6  V7  V8  V9  V10 (all vectors)
-              final answer: return top-K from ef list</code></pre>
+            <rect x="20" y="236" width="740" height="62" rx="4" fill="rgba(22,163,74,0.04)" stroke="#e8e8e4" stroke-width="1"/>
+            <text x="34" y="271" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">Layer 0</text>
+
+            <!-- Layer 3 nodes: V1, V2 -->
+            <circle cx="120" cy="43" r="14" fill="#fff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="120" y="47" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">V1</text>
+            <line x1="134" y1="43" x2="180" y2="43" stroke="#2563eb" stroke-width="1.6" marker-end="url(#rag3-b)"/>
+            <circle cx="198" cy="43" r="14" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="198" y="47" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">V2</text>
+            <text x="236" y="47" font-size="11.5" font-family="Inter, sans-serif" fill="#666">sparse (2 nodes): query enters here, compares d(q, V1) and d(q, V2)</text>
+
+            <!-- Drop arrow Layer 3 V2 -> Layer 2 V2 -->
+            <line x1="198" y1="57" x2="198" y2="99" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#rag3-r)"/>
+
+            <!-- Layer 2 nodes: V1, V2, V3 -->
+            <circle cx="120" cy="117" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+            <text x="120" y="121" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#1a1a1a">V1</text>
+            <line x1="134" y1="117" x2="184" y2="117" stroke="#1a1a1a" stroke-width="1.3"/>
+            <circle cx="198" cy="117" r="14" fill="#fff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="198" y="121" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">V2</text>
+            <line x1="212" y1="117" x2="258" y2="117" stroke="#2563eb" stroke-width="1.6" marker-end="url(#rag3-b)"/>
+            <circle cx="276" cy="117" r="14" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="276" y="121" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">V3</text>
+            <text x="310" y="121" font-size="11.5" font-family="Inter, sans-serif" fill="#666">check neighbors, move to closest</text>
+
+            <!-- Drop arrow Layer 2 V3 -> Layer 1 V3 -->
+            <line x1="276" y1="131" x2="276" y2="173" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#rag3-r)"/>
+
+            <!-- Layer 1 nodes: V1..V6 -->
+            <line x1="134" y1="191" x2="432" y2="191" stroke="#cbd5e1" stroke-width="1.3"/>
+            <circle cx="120" cy="191" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="120" y="195" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#1a1a1a">V1</text>
+            <circle cx="198" cy="191" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="198" y="195" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#1a1a1a">V2</text>
+            <circle cx="276" cy="191" r="14" fill="#fff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="276" y="195" text-anchor="middle" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">V3</text>
+            <line x1="290" y1="191" x2="336" y2="191" stroke="#2563eb" stroke-width="1.6" marker-end="url(#rag3-b)"/>
+            <circle cx="354" cy="191" r="14" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="354" y="195" text-anchor="middle" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">V4</text>
+            <circle cx="404" cy="191" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="404" y="195" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#1a1a1a">V5</text>
+            <circle cx="452" cy="191" r="14" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/>
+            <text x="452" y="195" text-anchor="middle" font-size="10.5" font-family="Inter, sans-serif" fill="#1a1a1a">V6</text>
+            <text x="480" y="195" font-size="11.5" font-family="Inter, sans-serif" fill="#666">denser candidate graph</text>
+
+            <!-- Drop arrow Layer 1 V4 -> Layer 0 V4 -->
+            <line x1="354" y1="205" x2="354" y2="249" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#rag3-r)"/>
+
+            <!-- Layer 0 nodes: V1..V10 -->
+            <line x1="120" y1="267" x2="660" y2="267" stroke="#cbd5e1" stroke-width="1.3"/>
+            <circle cx="120" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="120" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V1</text>
+            <circle cx="198" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="198" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V2</text>
+            <circle cx="276" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="276" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V3</text>
+            <circle cx="354" cy="267" r="13" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="354" y="271" text-anchor="middle" font-size="10" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">V4</text>
+            <line x1="367" y1="267" x2="391" y2="267" stroke="#16a34a" stroke-width="1.6" marker-end="url(#rag3-k)"/>
+            <circle cx="404" cy="267" r="13" fill="rgba(22,163,74,0.14)" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="404" y="271" text-anchor="middle" font-size="10" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">V5</text>
+            <circle cx="452" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="452" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V6</text>
+            <circle cx="504" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="504" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V7</text>
+            <circle cx="556" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="556" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V8</text>
+            <circle cx="608" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="608" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V9</text>
+            <circle cx="660" cy="267" r="13" fill="#fff" stroke="#1a1a1a" stroke-width="1.3"/>
+            <text x="660" y="271" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#1a1a1a">V10</text>
+
+            <text x="684" y="264" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">return top-K</text>
+            <text x="684" y="278" font-size="10.5" font-family="Inter, sans-serif" fill="#16a34a">from ef list</text>
+        </svg>
 
         <h3>The Insertion Phase</h3>
         <p>When embedding a new text chunk and inserting it into the graph (also $O(\log N)$ time):</p>

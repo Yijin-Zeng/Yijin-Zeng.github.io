@@ -87,18 +87,41 @@
 
         <p>The inherent noise can't be reduced, so we want a model with <strong>low bias and low variance</strong>. This is hard because of the famous trade-off: as model complexity grows, bias falls but variance rises.</p>
 
-        <pre><code>bias/
-variance
-  │＼                    ╱
-  │  ＼      over      ╱
-  │    ＼   fitting  ╱      ← bias + variance
-  │ under  ＼      ╱
-  │ fitting  ＼__╱
-  │  bias ＼      ╱ variance
-  │          ＼╱
-  └──────────↑─────────────→ model complexity
-        sweet point
-   (set model complexity here)</code></pre>
+        <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:640px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="bv1-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+            </defs>
+
+            <!-- Axes -->
+            <line x1="70" y1="220" x2="575" y2="220" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#bv1-k)"/>
+            <line x1="88" y1="235" x2="88" y2="24" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#bv1-k)"/>
+            <text x="580" y="224" text-anchor="start" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">complexity</text>
+            <text x="88" y="16" text-anchor="middle" font-size="12" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">error</text>
+
+            <!-- Bias curve (blue decreasing) -->
+            <path d="M104,48 C180,126 290,192 520,206" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="148" y="156" text-anchor="end" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">bias²</text>
+
+            <!-- Variance curve (green increasing) -->
+            <path d="M104,206 C280,198 400,148 518,44" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="488" y="140" text-anchor="start" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">variance</text>
+
+            <!-- Total error: bias^2 + variance (red U-curve) -->
+            <path d="M106,36 C192,126 254,142 310,142 C366,142 436,112 518,34" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="466" y="42" text-anchor="end" font-size="12.5" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">bias² + variance</text>
+
+            <!-- Sweet point dashed vertical line -->
+            <line x1="310" y1="142" x2="310" y2="220" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <circle cx="310" cy="142" r="4.5" fill="#dc2626"/>
+            <text x="310" y="242" text-anchor="middle" font-size="12" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">sweet point</text>
+            <text x="310" y="258" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#666">(set model complexity here)</text>
+
+            <!-- Regime labels -->
+            <text x="195" y="242" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#666">underfitting</text>
+            <text x="435" y="242" text-anchor="middle" font-size="11.5" font-family="Inter, sans-serif" fill="#666">overfitting</text>
+        </svg>
 
         <p>So we can't just push model complexity as high as possible and expect a good result. The key is to strike a balance between bias and variance. Common methods:</p>
 
@@ -111,24 +134,55 @@ variance
 
         <p>It turns out the bias-variance figure above is incomplete. If we keep increasing model complexity -- say, to the point where the model has more parameters than training data -- we can observe a phenomenon known as <strong>double descent</strong>: test error rises through the usual overfitting regime, but then drops again, sometimes to a lower point than the previous sweet spot.</p>
 
-        <pre><code>bias/
-variance │＼                 ___
-         │  ＼     ___     ╱   ╲___
-         │    ＼__╱   ╲___╱        ‾‾‾───
-         │      ↑        ↑
-         │  sweet      double
-         │  point      descent
-         └────────────────────────────→ model complexity
-          phase I  │ phase II │  phase III
-         (under-   │ (over-   │ (over-
-          fitting) │ fitting) │  parameterized)
+        <svg viewBox="0 0 700 410" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:700px; display:block; margin:0 auto 28px;" role="img">
+            <defs>
+                <marker id="bv2-k" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#1a1a1a"/>
+                </marker>
+            </defs>
 
-loss
-  │＼_                    ___
-  │   ‾‾‾‾───training___╱   ╲___________  ← validation loss
-  │        ‾‾‾‾‾‾‾‾‾‾‾‾‾╱        ‾‾‾───___
-  │_________________________________________ ← training loss (≈0)
-  └────────────────────────────────────────→ model complexity</code></pre>
+            <!-- TOP PLOT: Double descent test error curve -->
+            <line x1="70" y1="175" x2="615" y2="175" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#bv2-k)"/>
+            <line x1="88" y1="188" x2="88" y2="20" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#bv2-k)"/>
+            <text x="88" y="12" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">test error</text>
+            <text x="622" y="179" text-anchor="start" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">complexity</text>
+
+            <!-- Phase dividers (at sweet point x=228, interpolation threshold x=382) -->
+            <line x1="228" y1="30" x2="228" y2="175" stroke="#e8e8e4" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line x1="382" y1="30" x2="382" y2="175" stroke="#e8e8e4" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+            <!-- Double descent curve -->
+            <path d="M100,46 C148,118 188,134 228,134 C272,134 328,108 382,42 C424,104 476,144 590,152" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+
+            <circle cx="228" cy="134" r="4" fill="#2563eb"/>
+            <text x="228" y="154" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">sweet point</text>
+
+            <circle cx="382" cy="42" r="4" fill="#dc2626"/>
+            <text x="382" y="28" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">interpolation threshold</text>
+
+            <text x="488" y="114" text-anchor="start" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" fill="#16a34a">double descent</text>
+
+            <!-- Phase labels -->
+            <text x="158" y="194" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#666">Phase I (underfitting)</text>
+            <text x="305" y="194" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#666">Phase II (overfitting)</text>
+            <text x="498" y="194" text-anchor="middle" font-size="11" font-weight="600" font-family="Inter, sans-serif" fill="#666">Phase III (over-parameterized)</text>
+
+            <!-- BOTTOM PLOT: Training vs Validation Loss -->
+            <line x1="70" y1="375" x2="615" y2="375" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#bv2-k)"/>
+            <line x1="88" y1="388" x2="88" y2="225" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#bv2-k)"/>
+            <text x="88" y="218" text-anchor="middle" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">loss</text>
+            <text x="622" y="379" text-anchor="start" font-size="11.5" font-weight="500" font-family="Inter, sans-serif" fill="#1a1a1a">complexity</text>
+
+            <line x1="382" y1="236" x2="382" y2="375" stroke="#e8e8e4" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+            <!-- Training loss dropping to 0 at interpolation threshold -->
+            <path d="M100,262 C180,334 280,364 382,368 L595,368" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="495" y="360" text-anchor="start" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" fill="#2563eb">training loss (≈ 0)</text>
+
+            <!-- Validation loss -->
+            <path d="M100,248 C148,314 188,326 228,326 C272,326 328,302 382,246 C424,300 476,334 595,342" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="495" y="324" text-anchor="start" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" fill="#dc2626">validation loss</text>
+        </svg>
 
         <p>Three phases, each dominated by a different force:</p>
 
