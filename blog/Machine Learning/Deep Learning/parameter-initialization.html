@@ -31,7 +31,12 @@
     <div class="post-content">
         <p style="font-size: 0.9rem; color: var(--text-light, #999); margin-bottom: 24px;">A concise handwritten version of this note is available as a <a href="../../../notes/Machine Learning/Deep Learning/Parameter Initialization.pdf">PDF</a>.</p>
 
-        <p>It is well-known that proper parameters initialization is critical for training (especially deep) neural networks.</p>
+        <p>It is well-known that proper parameters initialization is critical for training (especially deep) neural networks. 
+           One classic example is known as "symmetry breaking": if every neuron in a feedforward network starts with the exact 
+           same parameters, there is nothing to differentiate them, so they will update identically and learn the exact same 
+           weights. A deeper, and less obvious reason is that initialization can make or break whether a deep network is trainable
+           as recognized later in the field.
+        </p>
 
         <h2>What Goes Wrong Without Proper Initialization</h2>
 
@@ -51,7 +56,10 @@
             <li>If $\sigma$ is large (e.g. 100), the magnitude of $f_k$ is much <strong>larger</strong> than $f_{k-1}$ -- activations blow up.</li>
         </ul>
 
-        <p>In a deep network this snowballs: <strong>the magnitude problem gets worse and worse through each layer</strong>. </p>
+        <p>In a deep network this effect snowballs: 
+        <strong>the magnitude problem gets worse and worse through each layer</strong>,
+        leading to gradient vanishing or exploding problems.
+    </p>
 
         <p>And the backward pass has exactly the same problem. The gradient flowing into layer $k-1$ is:</p>
 
@@ -88,9 +96,9 @@
 
         <h2>Forward Pass: Deriving the Variance</h2>
 
-        <p>Some notation to keep things readable: write $f = f_{k-1}$, $f' = f_k$, $\Omega = \Omega_k$, and $f_i$ for the $i$-th element. Biases are initialized to 0. The $i$-th output is $f'_i = \beta_i + \sum_{j=1}^{m} \Omega_{ij}\, a(f_j)$, summing over the $m$ neurons of the previous layer.</p>
+        <p>Let us denote $f = f_{k-1}$, $f' = f_k$, $\Omega = \Omega_k$, and $f_i$ for the $i$-th element. Biases are initialized to 0. The $i$-th output is $f'_i = \beta_i + \sum_{j=1}^{m} \Omega_{ij}\, a(f_j)$, summing over the $m$ neurons of the previous layer.</p>
 
-        <p>First, the mean:</p>
+        <p>Then, the mean of $f'_i$ is:</p>
 
         $$
         \begin{aligned}
@@ -139,7 +147,7 @@
         \sigma_\Omega^2 = \frac{2}{m} \qquad \text{(He initialization)}
         $$
 
-        <p>where $m$ is the number of neurons in the previous layer (i.e. the number of columns of $\Omega_k$, the "fan-in"). The factor of 2 exists purely because <strong>ReLU throws away half the variance</strong> -- I find that a satisfying way to remember it.</p>
+        <p>where $m$ is the number of neurons in the previous layer (i.e. the number of columns of $\Omega_k$, the "fan-in"). The factor of 2 exists purely because <strong>ReLU throws away half the variance</strong>.</p>
 
         <h2>Backward Pass</h2>
 
@@ -184,12 +192,18 @@
                 so $\sigma_\Omega^2 = \dfrac{4}{m + m'}$.</li>
         </ul>
 
-        <p>Neither pass is perfectly preserved in the second case, 
-            but neither is badly broken either,
-            and in practice it works. This averaging trick is the same move 
-            Glorot and Bengio made for linear/tanh activations
-            (where the factor is $2/(m + m')$ instead, no ReLU halving); He et al. adapted the analysis to ReLU, 
-            which is where the extra 2 comes from.</p>
+        <p>Neither pass would be perfect in the second case, but neither is super bad either,
+           and in practice it often works well.</p>
+
+        
+        <h2>Beyond Initialization</h2>
+        <p>Careful parameter initialization is important, but it has limits as well. 
+            When the fan-in and fan-out differ substantially, the variance across layers 
+            can still become unstable during training. More importantly, even with careful
+            initialization, the activation variance can still explode across depth 
+            when <a href="residual-connections.html">residual connections</a> are used. 
+            In these cases, normalization layers such as BatchNorm or LayerNorm can be 
+            used to further stabilize the variance.</p>
 
         <h2>Summary</h2>
 
