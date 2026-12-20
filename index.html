@@ -4,9 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yijin Zeng</title>
+    <meta name="description" content="Personal website of Yijin Zeng — Machine Learning Scientist at Expedia Group, PhD in Statistics &amp; Machine Learning from Imperial College London. Publications, study notes, and projects.">
+    <meta property="og:title" content="Yijin Zeng — Machine Learning Scientist">
+    <meta property="og:description" content="Machine Learning Scientist at Expedia Group. PhD in Statistics &amp; Machine Learning from Imperial College London &amp; University of Oxford (StatML CDT).">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yijin-zeng.github.io/">
+    <meta property="og:image" content="https://yijin-zeng.github.io/Photos/Yijin.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Yijin Zeng — Machine Learning Scientist">
+    <meta name="twitter:description" content="Publications, open-source packages, study notes, and projects in ML, LLMs, and statistics.">
+    <meta name="twitter:image" content="https://yijin-zeng.github.io/Photos/Yijin.jpg">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&family=Mynerve&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&text=%E6%9B%BE%E4%B8%80%E6%B4%A5&display=swap">
+    <script>
+        (function() {
+            var override = localStorage.getItem('theme-override');
+            var hour = new Date().getHours();
+            var theme = override || ((hour >= 19 || hour < 7) ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&family=Mynerve&family=Zhi+Mang+Xing&display=swap');
-
         :root {
             --text: #2d2d2d;
             --text-secondary: #555;
@@ -53,6 +74,14 @@
         a { color: var(--link); text-decoration: none; }
         a:hover { text-decoration: underline; }
 
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        [role="button"]:focus-visible {
+            outline: 2px solid var(--link);
+            outline-offset: 2px;
+        }
+
         ::selection { background: #dbeafe; }
         [data-theme="dark"] ::selection { background: #1e3a5f; }
 
@@ -71,7 +100,7 @@
         }
 
         .portrait {
-            width: 420px;
+            width: clamp(240px, 32vw, 380px);
             height: auto;
             display: block;
             border-radius: 0;
@@ -90,15 +119,6 @@
             font-weight: 600;
             margin-bottom: 36px;
             letter-spacing: -0.5px;
-        }
-
-        @media (max-width: 540px) {
-            .intro {
-                flex-direction: column-reverse;
-                align-items: center;
-                text-align: center;
-            }
-            .portrait { width: 180px; }
         }
 
         .intro-text {
@@ -181,6 +201,7 @@
             margin: 0 auto;
             padding: 14px 24px;
             display: flex;
+            align-items: center;
             gap: 0;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
@@ -227,7 +248,7 @@
         }
 
         .section#home.visible {
-            padding: 200px 0 80px;
+            padding: clamp(48px, 11vh, 140px) 0 80px;
         }
 
         @keyframes fadeSlideIn {
@@ -314,6 +335,7 @@
             font-size: 0.88rem;
             color: var(--text-secondary);
             line-height: 1.7;
+            max-width: 85ch;
         }
 
         .entry-desc li {
@@ -363,6 +385,7 @@
             color: var(--text-light);
             margin-top: 8px;
             line-height: 1.6;
+            max-width: 85ch;
         }
 
         .pub-status {
@@ -372,6 +395,16 @@
             padding: 2px 10px;
             border-radius: 4px;
             margin-top: 8px;
+        }
+
+        .pub-status.published {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        [data-theme="dark"] .pub-status.published {
+            background: #0f291e;
+            color: #4ade80;
         }
 
         .pub-status.under-review {
@@ -468,89 +501,127 @@
             font-size: 0.9rem;
             color: var(--text-secondary);
             line-height: 1.7;
-        }
-
-        /* Skills */
-        .skill-group {
-            margin-bottom: 20px;
-        }
-
-        .skill-label {
-            font-size: 0.78rem;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 8px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .tag {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            background: var(--code-bg);
-            padding: 5px 12px;
-            border-radius: 4px;
-        }
-
-        /* Teaching */
-        .teaching-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.88rem;
-        }
-
-        .teaching-row:last-child {
-            border-bottom: none;
-        }
-
-        .teaching-row .course {
-            color: var(--text);
-        }
-
-        .teaching-row .term {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--text-light);
+            max-width: 85ch;
         }
 
         /* Notes */
-
-        /* Book-style notes */
         .notes-desc {
             font-size: 0.9rem;
             color: var(--text-secondary);
             line-height: 1.8;
             margin-bottom: 28px;
+            max-width: 85ch;
         }
 
-        .reasons-list {
-            list-style-position: outside;
-            padding-left: 1.2em;
+        .notes-controls {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .notes-search-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .notes-search {
+            flex: 1;
+            min-width: 220px;
+            padding: 9px 14px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: border-color 0.2s;
+        }
+
+        .notes-search:focus {
+            border-color: var(--link);
+            outline: none;
+        }
+
+        .notes-expand-btn {
             font-size: 0.8rem;
-            line-height: 1.6;
+            font-weight: 500;
+            padding: 9px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
             color: var(--text-secondary);
-            margin-bottom: 28px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            white-space: nowrap;
         }
 
-        .reasons-list li {
-            margin-bottom: 8px;
-        }
-
-        .reasons-list li::marker {
+        .notes-expand-btn:hover {
+            border-color: var(--link);
             color: var(--link);
         }
 
-        .reasons-list strong {
+        .notes-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notes-filter-pill {
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .notes-filter-pill:hover {
+            border-color: var(--text-light);
             color: var(--text);
         }
 
+        .notes-filter-pill.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        .notes-filter-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .notes-count {
+            margin-left: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--text-light);
+        }
+
+        .notes-empty {
+            padding: 32px 20px;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+        }
+
+        /* Book-style notes */
         .book-chapter {
             margin-bottom: 8px;
             border: 1px solid var(--border);
@@ -588,6 +659,13 @@
             font-size: 1.05rem;
             font-weight: 600;
             color: var(--text);
+        }
+
+        .chapter-count {
+            margin-left: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-light);
         }
 
         .chapter-color {
@@ -668,6 +746,7 @@
             margin: 0 -8px;
             padding-left: 8px;
             padding-right: 8px;
+            cursor: pointer;
         }
 
         .book-entry:hover {
@@ -691,6 +770,7 @@
             color: var(--link);
             margin-left: 8px;
             font-weight: 500;
+            flex-shrink: 0;
         }
 
         .book-entry .entry-desc {
@@ -706,7 +786,7 @@
 
         @media (max-width: 700px) {
             .book-entry { flex-direction: column; align-items: flex-start; }
-            .book-entry .entry-desc { margin-left: 0; margin-top: 2px; max-width: 100%; text-align: left; }
+            .book-entry .entry-desc { margin-left: 0; margin-top: 2px; max-width: 100%; text-align: left; white-space: normal; }
         }
 
         /* Random Explore */
@@ -766,6 +846,9 @@
         }
 
         .random-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
             padding: 20px;
             border-radius: 8px;
             background: var(--card-bg);
@@ -778,6 +861,7 @@
         .random-card:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            text-decoration: none;
         }
 
         .random-card-tag {
@@ -789,6 +873,11 @@
             background: #eef2ff;
             color: #4338ca;
             margin-bottom: 8px;
+        }
+
+        [data-theme="dark"] .random-card-tag {
+            background: #1e293b;
+            color: #93c5fd;
         }
 
         .random-card-title {
@@ -811,65 +900,86 @@
             border-top: 1px solid var(--border);
         }
 
-        .timeline-bar {
-            position: relative;
-            height: 4px;
-            background: var(--border);
-            border-radius: 2px;
-            margin: 32px 0 12px;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            border: 2px solid var(--bg);
-            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-        }
-
-        .timeline-dot:hover {
-            transform: translate(-50%, -50%) scale(1.5);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-        }
-
-        .timeline-dot .timeline-tooltip {
-            position: absolute;
-            bottom: 22px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--text);
-            color: #fff;
-            font-size: 0.72rem;
-            padding: 4px 10px;
-            border-radius: 4px;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s;
-        }
-
-        .timeline-dot:hover .timeline-tooltip {
-            opacity: 1;
-        }
-
-        .timeline-labels {
+        .timeline-header-row {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            font-size: 0.72rem;
-            color: var(--text-light);
-            font-family: 'JetBrains Mono', monospace;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
-        .timeline-dot[data-topic="llm"] { background: #dc2626; }
-        .timeline-dot[data-topic="machine-learning"] { background: #2563eb; }
-        .timeline-dot[data-topic="math"] { background: #eab308; }
-        .timeline-dot[data-topic="cs"] { background: #ca8a04; }
-        .timeline-dot[data-topic="genai"] { background: #16a34a; }
+        .timeline-header-row h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .timeline-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.76rem;
+            color: var(--text-light);
+        }
+
+        .timeline-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timeline-year-group {
+            margin-bottom: 24px;
+        }
+
+        .timeline-year-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-year-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .timeline-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .timeline-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s, transform 0.15s;
+        }
+
+        .timeline-chip:hover {
+            border-color: var(--link);
+            color: var(--text);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .timeline-chip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
 
         /* Footer */
         .footer {
@@ -884,11 +994,11 @@
             font-size: 1.15em;
             transition: all 0.3s ease;
             cursor: pointer;
-            color: #3d3d3d;
+            color: var(--accent);
         }
 
         .footer-glow:hover {
-            color: #3d3d3d;
+            color: var(--text);
             text-shadow: 0 0 10px rgba(37, 99, 235, 0.5), 0 0 20px rgba(37, 99, 235, 0.3);
         }
 
@@ -1003,17 +1113,33 @@
             text-decoration: underline;
         }
 
-
-        @media (max-width: 540px) {
-            .stats-row { justify-content: center; }
+        /* Responsive */
+        @media (max-width: 860px) {
+            .intro {
+                flex-direction: column-reverse;
+                align-items: center;
+                text-align: center;
+                gap: 32px;
+            }
+            .intro-right {
+                margin-top: 0;
+            }
+            .portrait {
+                width: min(260px, 75vw);
+            }
+            .stats-row {
+                justify-content: center;
+            }
+            .intro h1 {
+                margin-bottom: 24px;
+            }
         }
 
-        /* Responsive */
         @media (max-width: 480px) {
-            .intro h1 { font-size: 1.5rem; }
+            .intro h1 { font-size: 1.65rem; }
             .entry-top { flex-direction: column; }
-            .teaching-row { flex-direction: column; gap: 2px; }
-            .stats-row { gap: 24px; flex-wrap: wrap; }
+            .stats-row { gap: 20px; flex-wrap: wrap; }
+            .random-cards { grid-template-columns: 1fr; }
         }
     </style>
     <script data-goatcounter="https://yijin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -1022,14 +1148,14 @@
 
 <nav class="nav-bar">
     <div class="nav-tabs">
-        <a data-section="home" class="active" data-zh="首页">Home</a>
-        <a data-section="experience" data-zh="经历">Experience</a>
-        <a data-section="publications" data-zh="论文">Publications</a>
-        <a data-section="notes" data-zh="笔记">Notes</a>
-        <a data-section="projects" data-zh="项目">Projects</a>
-        <a data-section="engagement" data-zh="学术活动">Engagement</a>
-        <button class="lang-toggle" id="lang-toggle"><span class="lang-active">EN</span> | <span>中</span></button>
-        <button class="theme-toggle" id="theme-toggle">☀️</button>
+        <a href="#home" data-section="home" class="active" data-zh="首页">Home</a>
+        <a href="#experience" data-section="experience" data-zh="经历">Experience</a>
+        <a href="#publications" data-section="publications" data-zh="论文">Publications</a>
+        <a href="#notes" data-section="notes" data-zh="笔记">Notes</a>
+        <a href="#projects" data-section="projects" data-zh="项目">Projects</a>
+        <a href="#engagement" data-section="engagement" data-zh="学术活动">Engagement</a>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Toggle language"><span class="lang-active">EN</span> | <span>中</span></button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">☀️</button>
     </div>
 </nav>
 
@@ -1043,21 +1169,21 @@
                 I'm a machine learning scientist at Expedia Group, working on Expedia's B2B Revenue Optimisation & Data Science Team. Prior to this, I completed my PhD in Statistics
                 and Machine Learning at Imperial College London, jointly with the University of Oxford through the StatML CDT program.
             </p>
-            <button class="read-more-btn" id="read-more-btn">Read more about my PhD research and my passions ↓</button>
+            <button type="button" class="read-more-btn" id="read-more-btn" aria-expanded="false">Read more about my PhD research and my passions ↓</button>
 
             <div class="intro-more" id="intro-more">
-            <p class="intro-text" data-zh="我的博士研究专注于面向缺失数据场景，开发严谨的假设检验、相关性分析与变点检测统计方法。您可以在统计学与机器学习期刊中找到我发表的<a href='#' class='tab-link' data-section='publications'>论文</a>。">
+            <p class="intro-text" data-zh="我的博士研究专注于面向缺失数据场景，开发严谨的假设检验、相关性分析与变点检测统计方法。您可以在统计学与机器学习期刊中找到我发表的<a href='#publications' class='tab-link' data-section='publications'>论文</a>。">
                 My PhD research focused on developing rigorous statistical methodologies for hypothesis testing, correlation analysis, and change-point detection in the presence of missing data.
-                You can find my <a href="#" class="tab-link" data-section="publications">publications</a> in statistics and machine learning journals.
+                You can find my <a href="#publications" class="tab-link" data-section="publications">publications</a> in statistics and machine learning journals.
             </p>
 
-            <p class="intro-text" data-zh="我的目标是成为一名出色的机器学习科学家，并在这个过程中收获了许多乐趣。在Expedia，我负责端到端的机器学习 pipeline，并推动技术方案的创新。工作之余，我喜欢深入钻研大语言模型（LLM）、生成式人工智能、计算机科学与数学等不同领域。我目前学到的一些内容，可以在我的<a href='#' class='tab-link' data-section='notes'>笔记</a>中找到，并附有我的手写PDF。我也喜欢亲自动手实践，出于兴趣做了不少有趣的机器学习<a href='#' class='tab-link' data-section='projects'>项目</a>。此外，我也积极参与各种<a href='#' class='tab-link' data-section='engagement'>学术活动</a>，比如技术分享、教学和论文阅读分享会等。">
-                My goal is to be an excellent machine learining scientist and I have been having so much fun during this process.
+            <p class="intro-text" data-zh="我的目标是成为一名出色的机器学习科学家，并在这个过程中收获了许多乐趣。在Expedia，我负责端到端的机器学习 pipeline，并推动技术方案的创新。工作之余，我喜欢深入钻研大语言模型（LLM）、生成式人工智能、计算机科学与数学等不同领域。我目前学到的一些内容，可以在我的<a href='#notes' class='tab-link' data-section='notes'>笔记</a>中找到，并附有我的手写PDF。我也喜欢亲自动手实践，出于兴趣做了不少有趣的机器学习<a href='#projects' class='tab-link' data-section='projects'>项目</a>。此外，我也积极参与各种<a href='#engagement' class='tab-link' data-section='engagement'>学术活动</a>，比如技术分享、教学和论文阅读分享会等。">
+                My goal is to be an excellent machine learning scientist and I have been having so much fun during this process.
                 At Expedia, I take ownership of end-to-end ML pipelines and drive innovation in our technical solutions.
                 Outside of work, I love diving deep into different topics such as LLMs, generative AI, computer science, and mathematics.
-                Some of the topics I have learned so far can be found in my <a href="#" class="tab-link" data-section="notes">notes</a>, along with my handwritten PDFs.
-                I also enjoy getting my hands dirty by building various fun machine learning <a href="#" class="tab-link" data-section="projects">projects</a>.
-                In addition, I am very active for various <a href="#" class="tab-link" data-section="engagement">engagements</a> such as tech talks, teaching, and paper reading sessions.
+                Some of the topics I have learned so far can be found in my <a href="#notes" class="tab-link" data-section="notes">notes</a>, along with my handwritten PDFs.
+                I also enjoy getting my hands dirty by building various fun machine learning <a href="#projects" class="tab-link" data-section="projects">projects</a>.
+                In addition, I am actively involved in various <a href="#engagement" class="tab-link" data-section="engagement">engagements</a> such as tech talks, teaching, and paper reading sessions.
             </p>
             </div>
 
@@ -1069,25 +1195,25 @@
                     <div data-zh="统计与机器学习博士">PhD in Statistics and Machine Learning</div>
                 </div>
                 <div class="intro-icons">
-                    <a href="https://github.com/Yijin-Zeng" title="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="icon-label">GitHub</span></a>
-                    <a href="https://www.linkedin.com/in/yijin-zeng-9a51861b7/" title="LinkedIn"><svg viewBox="0 0 16 16"><path d="M13.6 1H2.4C1.6 1 1 1.6 1 2.4v11.2c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4V2.4c0-.8-.6-1.4-1.4-1.4zM5.3 13H3.1V6.5h2.2V13zM4.2 5.6c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3zM13 13h-2.2V9.8c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.7V13H6.2V6.5h2.1v.9c.3-.6 1-1.1 2.1-1.1 2.2 0 2.6 1.5 2.6 3.4V13z"/></svg><span class="icon-label">LinkedIn</span></a>
+                    <a href="https://github.com/Yijin-Zeng" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="icon-label">GitHub</span></a>
+                    <a href="https://www.linkedin.com/in/yijin-zeng-9a51861b7/" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16"><path d="M13.6 1H2.4C1.6 1 1 1.6 1 2.4v11.2c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4V2.4c0-.8-.6-1.4-1.4-1.4zM5.3 13H3.1V6.5h2.2V13zM4.2 5.6c-.7 0-1.3-.6-1.3-1.3s.6-1.3 1.3-1.3 1.3.6 1.3 1.3-.6 1.3-1.3 1.3zM13 13h-2.2V9.8c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.7V13H6.2V6.5h2.1v.9c.3-.6 1-1.1 2.1-1.1 2.2 0 2.6 1.5 2.6 3.4V13z"/></svg><span class="icon-label">LinkedIn</span></a>
                     <a href="mailto:yijinzeng98@gmail.com" title="Email"><svg viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg><span class="icon-label">Email</span></a>
-                    <a href="cv.pdf" title="CV"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h5v7h7v9H6zm2-4h8v2H8v-2zm0-3h8v2H8v-2z"/></svg><span class="icon-label">CV</span></a>
+                    <a href="cv.pdf" title="CV" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 2l5 5h-5V4zM6 20V4h5v7h7v9H6zm2-4h8v2H8v-2zm0-3h8v2H8v-2z"/></svg><span class="icon-label">CV</span></a>
                 </div>
                 <div class="stats-row">
-                    <div class="stat-item" data-section="publications" title="See my publications">
+                    <div class="stat-item" role="button" tabindex="0" data-section="publications" title="See my publications">
                         <div class="stat-number" data-target="4">0</div>
                         <div class="stat-label"><span data-zh="论文">Publications</span><span class="stat-arrow">→</span></div>
                     </div>
-                    <div class="stat-item" data-section="publications" title="See my packages">
+                    <div class="stat-item" role="button" tabindex="0" data-section="publications" data-anchor="packages" title="See my packages">
                         <div class="stat-number" data-target="4">0</div>
                         <div class="stat-label"><span data-zh="软件包">Packages</span><span class="stat-arrow">→</span></div>
                     </div>
-                    <div class="stat-item" data-section="notes" title="Browse my notes">
-                        <div class="stat-number" data-target="57">0</div>
+                    <div class="stat-item" role="button" tabindex="0" data-section="notes" title="Browse my notes">
+                        <div class="stat-number" id="notes-stat-count" data-target="57">0</div>
                         <div class="stat-label"><span data-zh="笔记">Notes</span><span class="stat-arrow">→</span></div>
                     </div>
-                    <div class="stat-item" data-section="projects" title="Check out my projects">
+                    <div class="stat-item" role="button" tabindex="0" data-section="projects" title="Check out my projects">
                         <div class="stat-number" data-target="9">0</div>
                         <div class="stat-label"><span data-zh="项目">Projects</span><span class="stat-arrow">→</span></div>
                     </div>
@@ -1116,7 +1242,7 @@
                 <div class="entry-subtitle" data-zh="伦敦，英国">London, UK</div>
                 <div class="entry-desc" data-zh="<ul><li>在收入优化与数据科学团队工作，构建、优化并维护用于处理大规模数据与高频请求的端到端机器学习 pipeline。</li><li>将复杂的业务逻辑与约束条件，转化为切实可行的数学、统计或机器学习解决方案。</li><li>探索并应用前沿研究方法，持续改进现有机器学习模型。</li><li>通过弥合离线指标与线上表现之间的差距，完善模型评估框架。</li><li>通过自动追踪关键绩效指标（KPI）与护栏指标，监控模型健康状况。</li><li>维护 pipeline 稳定性，快速响应合作伙伴需求，确保合作方满意度。</li></ul>">
                     <ul>
-                        <li>Work in the Revenue Optimisation & Data Science team to build, enhance, and maintain end-to-end machine learning pipelines for handling large-scale data and high-frequency requests.</li>
+                        <li>Work in the Revenue Optimisation &amp; Data Science team to build, enhance, and maintain end-to-end machine learning pipelines for handling large-scale data and high-frequency requests.</li>
                         <li>Translate complex business logic and constraints into actionable mathematical, statistical, or machine learning solutions.</li>
                         <li>Explore and apply state-of-the-art research methods to continuously improve existing machine learning models.</li>
                         <li>Enhance model evaluation frameworks by closing the gap between offline metrics and online performance.</li>
@@ -1130,7 +1256,7 @@
         <div class="entry-separated">
             <div class="entry">
                 <div class="entry-top">
-                    <span class="entry-title" data-zh="TESCO technology — 博士数据科学家实习">TESCO technology&mdash; PhD Data Scientist Intern</span>
+                    <span class="entry-title" data-zh="Tesco Technology — 博士数据科学家实习">Tesco Technology &mdash; PhD Data Scientist Intern</span>
                     <span class="entry-date" data-zh="2024年8月 – 2024年10月">Aug 2024 &ndash; Oct 2024</span>
                 </div>
                 <div class="entry-subtitle" data-zh="伦敦，英国">London, UK</div>
@@ -1175,9 +1301,9 @@
                         <span class="entry-date">2021 &ndash; 2025</span>
                     </div>
                     <div class="entry-subtitle" data-zh="统计与机器学习博士">PhD in Statistics &amp; Machine Learning</div>
-                    <div class="entry-detail" data-zh="博士期间，我的导师是<a href='https://profiles.imperial.ac.uk/dean.bodenham'>Dean Bodenham博士</a>和<a href='https://profiles.imperial.ac.uk/n.adams'>Niall Adams教授</a>，并获得Roth Scholarship与StatML CDT的全额资助。">During my PhD, I was advised by
-                        <a href="https://profiles.imperial.ac.uk/dean.bodenham">Dr. Dean Bodenham</a>
-                        and <a href="https://profiles.imperial.ac.uk/n.adams">Prof. Niall Adams</a>,
+                    <div class="entry-detail" data-zh="博士期间，我的导师是<a href='https://profiles.imperial.ac.uk/dean.bodenham' target='_blank' rel='noopener noreferrer'>Dean Bodenham博士</a>和<a href='https://profiles.imperial.ac.uk/n.adams' target='_blank' rel='noopener noreferrer'>Niall Adams教授</a>，并获得Roth Scholarship与StatML CDT的全额资助。">During my PhD, I was advised by
+                        <a href="https://profiles.imperial.ac.uk/dean.bodenham" target="_blank" rel="noopener noreferrer">Dr. Dean Bodenham</a>
+                        and <a href="https://profiles.imperial.ac.uk/n.adams" target="_blank" rel="noopener noreferrer">Prof. Niall Adams</a>,
                         and I was fully funded by Roth Scholarship and StatML CDT.
                     </div>
                 </div>
@@ -1201,8 +1327,8 @@
                         <span class="entry-date">2016 &ndash; 2020</span>
                     </div>
                     <div class="entry-subtitle" data-zh="数学学士">BSc in Mathematics</div>
-                    <div class="entry-detail" data-zh="我以年级前10%的成绩毕业，毕业论文<a href='https://github.com/Yijin-Zeng/Undergraduate-Thesis'>《对流扩散方程的数值模拟》</a>获评优秀（前10%）。">I graduated in the top 10% of my cohort, and my final year thesis,
-                        <a href="https://github.com/Yijin-Zeng/Undergraduate-Thesis">'Numerical Simulation of Convection-Diffusion Equation'</a>, was awarded a Distinction (less than 10%).</div>
+                    <div class="entry-detail" data-zh="我以年级前10%的成绩毕业，毕业论文<a href='https://github.com/Yijin-Zeng/Undergraduate-Thesis' target='_blank' rel='noopener noreferrer'>《对流扩散方程的数值模拟》</a>获评优秀（前10%）。">I graduated in the top 10% of my cohort, and my final year thesis,
+                        <a href="https://github.com/Yijin-Zeng/Undergraduate-Thesis" target="_blank" rel="noopener noreferrer">'Numerical Simulation of Convection-Diffusion Equation'</a>, was awarded a Distinction (less than 10%).</div>
                 </div>
             </div>
         </div>
@@ -1212,84 +1338,84 @@
     <section id="publications" class="section">
         <div class="section-header">
             <h2 data-zh="学术论文">Publications</h2>
-            <a href="https://scholar.google.co.uk/citations?user=6N4-KJoAAAAJ&hl=en" target="_blank" style="margin-left: 16px; font-size: 0.85rem; color: var(--text-light); transition: color 0.2s; vertical-align: middle;">Google Scholar ↗</a>
+            <a href="https://scholar.google.co.uk/citations?user=6N4-KJoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" style="margin-left: 16px; font-size: 0.85rem; color: var(--text-light); transition: color 0.2s; vertical-align: middle;">Google Scholar ↗</a>
         </div>
 
         <div style="margin-bottom: 40px;">
-            <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 20px;">Papers</h3>
+            <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 20px;" data-zh="已发表论文">Papers</h3>
             <div class="pub">
                 <div class="pub-title">Exact Bounds of Spearman's Footrule in the Presence of Missing Data with Applications to Independence Testing</div>
                 <div class="pub-authors"><strong>Yijin Zeng</strong>, Niall M. Adams, Dean A. Bodenham</div>
-                <div class="pub-venue"><a href="https://projecteuclid.org/journals/electronic-journal-of-statistics/volume-19/issue-2/Exact-bounds-of-Spearmans-footrule-in-the-presence-of-missing/10.1214/25-EJS2479.full">Electron. J. Statist. 19(2): 6103-6140 (2025)</a> &middot; 2025</div>
-                <div class="pub-summary">This work derives mathematical tight bounds for Spearman's footrule (a robust alternative to Spearman's rank correlation) in the presence of missing data,
-                proposed efficient algorithms for computing the bounds, and applies the bounds independence testing with missing data.</div>
-                <span class="pub-status under-review">Electronic Journal of Statistics (EJS)</span>
+                <div class="pub-venue"><a href="https://projecteuclid.org/journals/electronic-journal-of-statistics/volume-19/issue-2/Exact-bounds-of-Spearmans-footrule-in-the-presence-of-missing/10.1214/25-EJS2479.full" target="_blank" rel="noopener noreferrer">Electron. J. Statist. 19(2): 6103-6140 (2025)</a> &middot; 2025</div>
+                <div class="pub-summary" data-zh="本文推导了存在缺失数据时 Spearman's footrule（Spearman 秩相关系数的一种稳健替代指标）的数学紧界，提出了高效计算边界的算法，并将其应用于缺失数据下的独立性检验。">This work derives mathematically tight bounds for Spearman's footrule (a robust alternative to Spearman's rank correlation) in the presence of missing data,
+                proposes efficient algorithms for computing the bounds, and applies the bounds to independence testing with missing data.</div>
+                <span class="pub-status published">Electronic Journal of Statistics (EJS)</span>
             </div>
 
             <div class="pub">
                 <div class="pub-title">MMD Two-Sample Testing in the Presence of Arbitrarily Missing Data</div>
                 <div class="pub-authors"><strong>Yijin Zeng</strong>, Niall M. Adams, Dean A. Bodenham</div>
-                <div class="pub-venue"><a href="https://openreview.net/pdf?id=GfcDel1ICb"> Transactions on Machine Learning Research (11/2025)</a> &middot; 2024</div>
-                <div class="pub-summary">This work extends the popular maximum mean discrepancy (MMD) two-sample testing methods
+                <div class="pub-venue"><a href="https://openreview.net/pdf?id=GfcDel1ICb" target="_blank" rel="noopener noreferrer">Transactions on Machine Learning Research (11/2025)</a></div>
+                <div class="pub-summary" data-zh="本文将广泛使用的最大均值差异（MMD）双样本检验方法推广至数据可能缺失或部分观测的场景。">This work extends the popular maximum mean discrepancy (MMD) two-sample testing methods
                 to the cases where data might be missing or partially observed.</div>
-                <span class="pub-status under-review">Transactions on Machine Learning Research (TMLR)</span>
+                <span class="pub-status published">Transactions on Machine Learning Research (TMLR)</span>
             </div>
         </div>
 
         <div style="margin-bottom: 40px;">
-            <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 20px;">Preprints</h3>
+            <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 20px;" data-zh="预印本">Preprints</h3>
             <div class="pub">
                 <div class="pub-title">On Two-Sample Testing for Data with Arbitrarily Missing Values</div>
                 <div class="pub-authors"><strong>Yijin Zeng</strong>, Niall M. Adams, Dean A. Bodenham</div>
-                <div class="pub-venue"><a href="https://arxiv.org/abs/2403.15327">arXiv:2403.15327</a> &middot; 2024</div>
-                <div class="pub-summary">A two-sample hypothesis testing framework for partially observed univariate data to detect location shifts, with no assumption on the values of missing data.</div>
-                <span class="pub-status under-review">Under Review</span>
+                <div class="pub-venue"><a href="https://arxiv.org/abs/2403.15327" target="_blank" rel="noopener noreferrer">arXiv:2403.15327</a> &middot; 2024</div>
+                <div class="pub-summary" data-zh="针对部分观测的一维数据提出双样本位置偏移假设检验框架，无需对缺失值做任何假设。">A two-sample hypothesis testing framework for partially observed univariate data to detect location shifts, with no assumption on the values of missing data.</div>
+                <span class="pub-status under-review" data-zh="审稿中">Under Review</span>
             </div>
 
             <div class="pub">
                 <div class="pub-title">Scale Two-Sample Testing with Arbitrarily Missing Data</div>
                 <div class="pub-authors"><strong>Yijin Zeng</strong>, Niall M. Adams, Dean A. Bodenham</div>
-                <div class="pub-venue"><a href="https://arxiv.org/abs/2509.20332">arXiv:2509.20332</a> &middot; 2025</div>
-                <div class="pub-summary">A two-sample scale testing method in the presence of missing data without missing data assumptions.</div>
-                <span class="pub-status under-review">Under Review</span>
+                <div class="pub-venue"><a href="https://arxiv.org/abs/2509.20332" target="_blank" rel="noopener noreferrer">arXiv:2509.20332</a> &middot; 2025</div>
+                <div class="pub-summary" data-zh="在不对缺失数据做假设的前提下，提出面向缺失数据的双样本尺度（方差）检验方法。">A two-sample scale testing method in the presence of missing data without missing data assumptions.</div>
+                <span class="pub-status under-review" data-zh="审稿中">Under Review</span>
             </div>
         </div>
 
-        <div>
-            <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 20px;">Open Source Packages</h3>
+        <div id="packages">
+            <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 20px;" data-zh="开源软件包">Open Source Packages</h3>
             <div class="entry-separated">
                 <div class="entry">
                     <div class="entry-top">
-                        <span class="entry-title">sequential-speculative-decoding <span class="pkg-lang"><a href="https://pypi.org/project/sequential-speculative-decoding/0.1.0/">Python</a></span></span>
+                        <span class="entry-title">sequential-speculative-decoding <span class="pkg-lang"><a href="https://pypi.org/project/sequential-speculative-decoding/" target="_blank" rel="noopener noreferrer">Python</a></span></span>
                     </div>
-                    <div class="entry-subtitle">Standard and sequential speculative decoding for accelerating LLM inference.</div>
+                    <div class="entry-subtitle" data-zh="用于加速大语言模型推理的标准投机解码与顺序投机解码工具包。">Standard and sequential speculative decoding for accelerating LLM inference.</div>
                 </div>
             </div>
 
             <div class="entry-separated">
                 <div class="entry">
                     <div class="entry-top">
-                        <span class="entry-title">wmwm <span class="pkg-lang"><a href="https://cran.r-project.org/web/packages/wmwm/index.html">R</a></span><span class="pkg-lang"><a href="https://www.piwheels.org/project/wmwm/">Python</a></span></span>
+                        <span class="entry-title">wmwm <span class="pkg-lang"><a href="https://cran.r-project.org/web/packages/wmwm/index.html" target="_blank" rel="noopener noreferrer">R</a></span><span class="pkg-lang"><a href="https://pypi.org/project/wmwm/" target="_blank" rel="noopener noreferrer">Python</a></span></span>
                     </div>
-                    <div class="entry-subtitle">Wilcoxon-Mann-Whitney two-sample hypothesis testing in the presence of missing data.</div>
+                    <div class="entry-subtitle" data-zh="面向缺失数据的 Wilcoxon-Mann-Whitney 双样本假设检验包。">Wilcoxon-Mann-Whitney two-sample hypothesis testing in the presence of missing data.</div>
                 </div>
             </div>
 
             <div class="entry-separated">
                 <div class="entry">
                     <div class="entry-top">
-                        <span class="entry-title">bosfr <span class="pkg-lang"><a href="https://cran.r-project.org/web/packages/bosfr/index.html">R</a></span></span>
+                        <span class="entry-title">bosfr <span class="pkg-lang"><a href="https://cran.r-project.org/web/packages/bosfr/index.html" target="_blank" rel="noopener noreferrer">R</a></span></span>
                     </div>
-                    <div class="entry-subtitle">Computing tight bounds of Spearman's footrule in the presence of missing data.</div>
+                    <div class="entry-subtitle" data-zh="用于计算缺失数据下 Spearman's footrule 紧界的 R 软件包。">Computing tight bounds of Spearman's footrule in the presence of missing data.</div>
                 </div>
             </div>
 
             <div class="entry-separated">
                 <div class="entry">
                     <div class="entry-top">
-                        <span class="entry-title">abwm <span class="pkg-lang"><a href="https://cran.r-project.org/web/packages/abwm/index.html">R</a></span></span>
+                        <span class="entry-title">abwm <span class="pkg-lang"><a href="https://cran.r-project.org/web/packages/abwm/index.html" target="_blank" rel="noopener noreferrer">R</a></span></span>
                     </div>
-                    <div class="entry-subtitle">Ansari-Bradley two-sample hypothesis testing in the presence of missing data.</div>
+                    <div class="entry-subtitle" data-zh="面向缺失数据的 Ansari-Bradley 双样本尺度假设检验包。">Ansari-Bradley two-sample hypothesis testing in the presence of missing data.</div>
                 </div>
             </div>
         </div>
@@ -1302,510 +1428,31 @@
         </div>
 
         <p class="notes-desc" style="font-style: italic; color: var(--text-light); margin-bottom: 8px;">"温故而知新，可以为师矣" — 孔子<br><span style="font-size: 0.85rem;">Review the old to understand the new.</span></p>
-        <p class="notes-desc" style="font-size: 0.75rem; line-height: 1.6;" data-zh="我保留这些笔记，主要是出于几个原因。首先，我的记忆力并不完美——几个月前明明完全理解的东西，也很容易就淡忘。每当我需要回想某些具体内容时，翻看自己的笔记总是比重新查阅原始资料快得多。另外，看着自己的知识库不断扩充，也是件很有满足感的事。学习本身就很有趣，但看到自己实实在在的成长，同样是让我坚持下去的强大动力。最后，我也相信这些笔记或许能帮到别人。分享知识、与人交流，对我来说是一种莫大的快乐，也真心希望这份笔记合集，同样能成为你的一份宝贵资源。"> 
-        I maintain these notes for several reasons. 
-        First, my memory isn't perfect; something I understood completely a few months ago can easily slip away. 
-        Whenever I need to recall specific information, reviewing my own notes is always faster than digging back 
-        through the original source. Additionally, it is deeply satisfying to watch my personal library of knowledge expand. 
-        Learning is enjoyable on its own, but seeing tangible proof of my growth is a powerful motivation to keep going. 
-        Last but not least, I believe these notes might eventually help others. Sharing knowledge and connecting with people 
+        <p class="notes-desc" style="font-size: 0.75rem; line-height: 1.6;" data-zh="我保留这些笔记，主要是出于几个原因。首先，我的记忆力并不完美——几个月前明明完全理解的东西，也很容易就淡忘。每当我需要回想某些具体内容时，翻看自己的笔记总是比重新查阅原始资料快得多。另外，看着自己的知识库不断扩充，也是件很有满足感的事。学习本身就很有趣，但看到自己实实在在的成长，同样是让我坚持下去的强大动力。最后，我也相信这些笔记或许能帮到别人。分享知识、与人交流，对我来说是一种莫大的快乐，也真心希望这份笔记合集，同样能成为你的一份宝贵资源。">
+        I maintain these notes for several reasons.
+        First, my memory isn't perfect; something I understood completely a few months ago can easily slip away.
+        Whenever I need to recall specific information, reviewing my own notes is always faster than digging back
+        through the original source. Additionally, it is deeply satisfying to watch my personal library of knowledge expand.
+        Learning is enjoyable on its own, but seeing tangible proof of my growth is a powerful motivation to keep going.
+        Last but not least, I believe these notes might eventually help others. Sharing knowledge and connecting with people
         is a massive source of happiness for me, and I truly hope this collection can be a valuable resource for you, too.
         </p>
 
-        <div id="notes-book">
-            <!-- Chapter 1: LLM -->
-            <div class="book-chapter">
-                <div class="chapter-header" onclick="this.parentElement.classList.toggle('open')">
-                    <span class="chapter-toggle">&#9654;</span>
-                    <span class="chapter-color chapter-color-llm"></span>
-                    <span class="chapter-title" data-zh="大语言模型">Large Language Models</span>
-                </div>
-                <div class="chapter-body">
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="架构">Architecture</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/LLM/Architecture/multi-head-attention-and-variants.html">Multi-Head Attention and Variants</a>
-                                <a class="entry-pdf" href="notes/LLM/Architecture/Multi-head Attention And Variants.pdf">[pdf]</a>
-                                <span class="entry-desc">KV cache bottleneck and grouped query attention</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Architecture/linear-self-attention.html">Linear Self-Attention</a>
-                                <a class="entry-pdf" href="notes/LLM/Architecture/Linear Self Attention.pdf">[pdf]</a>
-                                <span class="entry-desc">O(n²) → O(n) by reordering matrix multiplication</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Architecture/flash-attention.html">FlashAttention</a>
-                                <a class="entry-pdf" href="notes/LLM/Architecture/FlashAttention.pdf">[pdf]</a>
-                                <span class="entry-desc">IO-aware exact attention via block-wise computation</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Architecture/massive-attention-and-attention-sink.html">Massive Activations and Attention Sink</a>
-                                <a class="entry-pdf" href="notes/LLM/Architecture/Massive Attention And Attention Sink.pdf">[pdf]</a>
-                                <span class="entry-desc">Why LLMs dump attention onto the first token</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Architecture/ffn-and-moes.html">FFN and Mixture of Experts</a>
-                                <a class="entry-pdf" href="notes/LLM/Architecture/FFN and MoEs.pdf">[pdf]</a>
-                                <span class="entry-desc">Sparse expert routing for more capacity, same compute</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Architecture/perplexity.html">Perplexity</a>
-                                <a class="entry-pdf" href="notes/LLM/Architecture/Perplexity.pdf">[pdf]</a>
-                                <span class="entry-desc">What perplexity actually means as a metric</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="训练与推理">Training &amp; Inference</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/LLM/Training & Inference/rlhf.html">RLHF</a>
-                                <a class="entry-pdf" href="notes/LLM/Training & Inference/RLHF.pdf">[pdf]</a>
-                                <span class="entry-desc">Reward modelling → PPO for instruction following</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Training & Inference/direct-preference-optimization.html">Direct Preference Optimization</a>
-                                <a class="entry-pdf" href="notes/LLM/Training & Inference/Direct Preference Optimization.pdf">[pdf]</a>
-                                <span class="entry-desc">Alignment as supervised classification, no reward model needed</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Training & Inference/speculative-decoding.html">Speculative Decoding</a>
-                                <a class="entry-pdf" href="notes/LLM/Training & Inference/Speculative Decoding.pdf">[pdf]</a>
-                                <span class="entry-desc">Draft model + parallel verification, lossless speedup</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Training & Inference/rag.html">Retrieval-Augmented Generation (RAG)</a>
-                                <a class="entry-pdf" href="notes/LLM/Training & Inference/RAG.pdf">[pdf]</a>
-                                <span class="entry-desc">Chunking, embedding, and HNSW retrieval</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="可解释性与安全性">Interpretability &amp; Safety</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/LLM/Interpretability & Safety/polysemanticity-and-superposition.html">Polysemanticity and Superposition</a>
-                                <a class="entry-pdf" href="notes/LLM/Interpretability & Safety/Polysemanticity And Superposition.pdf">[pdf]</a>
-                                <span class="entry-desc">Why neurons fire for unrelated concepts</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/LLM/Interpretability & Safety/text-watermarking.html">Text Watermarking</a>
-                                <a class="entry-pdf" href="notes/LLM/Interpretability & Safety/Text Watermarking.pdf">[pdf]</a>
-                                <span class="entry-desc">Detecting AI-generated text via statistical signals</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chapter 2: Machine Learning -->
-            <div class="book-chapter">
-                <div class="chapter-header" onclick="this.parentElement.classList.toggle('open')">
-                    <span class="chapter-toggle">&#9654;</span>
-                    <span class="chapter-color chapter-color-ml"></span>
-                    <span class="chapter-title" data-zh="机器学习">Machine Learning</span>
-                </div>
-                <div class="chapter-body">
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="深度学习">Deep Learning</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/backpropagation.html">Backpropagation: From Scratch to Batch</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Backpropagation.pdf">[pdf]</a>
-                                <span class="entry-desc">Chain rule, numerator layout, and batch gradients</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/shallow-and-deep-neural-networks.html">Shallow and Deep Neural Networks</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Shallow and Deep Neural Network.pdf">[pdf]</a>
-                                <span class="entry-desc">Universal approximation and exponential expressiveness</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/contrastive-learning.html">Contrastive Learning</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Contrastive Learning.pdf">[pdf]</a>
-                                <span class="entry-desc">CLIP, pairwise loss, and triplet loss</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/slerp-model-merging.html">SLERP for Model Merging</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/SLERP For Model Merging.pdf">[pdf]</a>
-                                <span class="entry-desc">Spherical interpolation of weight matrices</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/from-sgd-to-adam.html">From SGD to Adam</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Adam.pdf">[pdf]</a>
-                                <span class="entry-desc">Why each piece of Adam exists</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/adam-and-adamw.html">Adam and AdamW</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Adam and AdamW.pdf">[pdf]</a>
-                                <span class="entry-desc">Why L2 loss breaks Adam, and AdamW's fix</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/sgd-and-implicit-regularization.html">SGD and Implicit Regularization</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/SGD and Implicit Regularization.pdf">[pdf]</a>
-                                <span class="entry-desc">Why gradient descent secretly regularizes itself</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/parameter-initialization.html">Parameter Initialization</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Parameter Initialization.pdf">[pdf]</a>
-                                <span class="entry-desc">Why He initialization keeps variance stable</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/residual-connections.html">Residual Connections</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Residual Connections.pdf">[pdf]</a>
-                                <span class="entry-desc">Why one extra addition makes depth trainable</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/bias-variance-trade-off-and-double-descent.html">Bias-Variance Trade-off and Double Descent</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/Bias Variance Trade-off And Double Descent.pdf">[pdf]</a>
-                                <span class="entry-desc">Why bigger models can generalize better</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Deep Learning/rnns-and-attention.html">RNNs and Attention</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Deep Learning/RNNs and Attention.pdf">[pdf]</a>
-                                <span class="entry-desc">LSTM, GRU, and Bahdanau attention before Transformers</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="经典机器学习">Classic ML</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Classic ML/shap-and-lime.html">SHAP and LIME</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Classic ML/SHAP and LIME.pdf">[pdf]</a>
-                                <span class="entry-desc">Model-agnostic feature attribution methods</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Classic ML/e2e-machine-learning-project.html">E2E Machine Learning Project Checklist</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Classic ML/E2E Machine Learning Project.pdf">[pdf]</a>
-                                <span class="entry-desc">A checklist from framing the problem to production</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Classic ML/pca-and-ppca.html">PCA and PPCA</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Classic ML/PCA and PPCA.pdf">[pdf]</a>
-                                <span class="entry-desc">Eigenvectors, the Lagrangian, and a probabilistic view</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Classic ML/kmeans-and-hierarchical-kmeans.html">K-means and Hierarchical K-means</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Classic ML/KMeans and Hierarchical KMeans.pdf">[pdf]</a>
-                                <span class="entry-desc">K-means++, choosing k, and why hierarchical splits help</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Classic ML/gaussian-mixture-model-and-em-algorithm.html">Gaussian Mixture Model and EM Algorithm</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Classic ML/Gaussian Mixture Model and EM Algorithm.pdf">[pdf]</a>
-                                <span class="entry-desc">Why K-means fails and EM fixes it</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Classic ML/linear-regression.html">Linear Regression</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Classic ML/Linear Regression.pdf">[pdf]</a>
-                                <span class="entry-desc">Estimation, projection, and the Gauss-Markov theorem</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Classic ML/arima.html">ARIMA</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Classic ML/ARIMA.pdf">[pdf]</a>
-                                <span class="entry-desc">White noise, MA, AR, and differencing for time series</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="检索与推荐">Retrieval &amp; Recommendation</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Retrieval & Recommendation/dense-retrieval.html">Dense Retrieval</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Retrieval & Recommendation/Dense Retrieval .pdf">[pdf]</a>
-                                <span class="entry-desc">Bi-encoders, cross-encoders, and late-interaction (ColBERT)</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Retrieval & Recommendation/sparse-retrieval.html">Sparse Retrieval</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Retrieval & Recommendation/Sparse Retrieval.pdf">[pdf]</a>
-                                <span class="entry-desc">TF-IDF, BM25, and sparse-but-semantic SPLADE</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Retrieval & Recommendation/learning-to-rank-algorithms.html">Learning to Rank Algorithms</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Retrieval & Recommendation/Learning To Rank Algorithms.pdf">[pdf]</a>
-                                <span class="entry-desc">Pointwise, pairwise, and listwise losses</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Machine Learning/Retrieval & Recommendation/ltr-pipeline.html">LTR Pipeline</a>
-                                <a class="entry-pdf" href="notes/Machine Learning/Retrieval & Recommendation/LTR Pipeline.pdf">[pdf]</a>
-                                <span class="entry-desc">From implicit feedback to NDCG, end to end</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chapter 3: Generative AI -->
-            <div class="book-chapter">
-                <div class="chapter-header" onclick="this.parentElement.classList.toggle('open')">
-                    <span class="chapter-toggle">&#9654;</span>
-                    <span class="chapter-color chapter-color-genai"></span>
-                    <span class="chapter-title" data-zh="生成式人工智能">Generative AI</span>
-                </div>
-                <div class="chapter-body">
-                    <div class="book-entry">
-                        <a href="blog/Generative AI/gan.html">Generative Adversarial Networks (GANs)</a>
-                        <a class="entry-pdf" href="notes/Generative AI/GAN.pdf">[pdf]</a>
-                        <span class="entry-desc">Minmax games, mode collapse, and why Wasserstein helps</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Generative AI/conditional-and-style-gan.html">Conditional and Style GAN</a>
-                        <a class="entry-pdf" href="notes/Generative AI/Conditional and Style GAN.pdf">[pdf]</a>
-                        <span class="entry-desc">Controlling what a GAN generates</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Generative AI/vae.html">Variational Autoencoders (VAE)</a>
-                        <a class="entry-pdf" href="notes/Generative AI/VAE.pdf">[pdf]</a>
-                        <span class="entry-desc">From Gaussian mixtures to the ELBO</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Generative AI/normalizing-flow.html">Normalizing Flow</a>
-                        <a class="entry-pdf" href="notes/Generative AI/Normalizing Flow.pdf">[pdf]</a>
-                        <span class="entry-desc">Exact likelihoods via invertible transformations</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Generative AI/diffusion.html">Diffusion Models</a>
-                        <a class="entry-pdf" href="notes/Generative AI/Diffusion.pdf">[pdf]</a>
-                        <span class="entry-desc">From pure noise to images, derived fully</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chapter 4: Math & Statistics -->
-            <div class="book-chapter">
-                <div class="chapter-header" onclick="this.parentElement.classList.toggle('open')">
-                    <span class="chapter-toggle">&#9654;</span>
-                    <span class="chapter-color chapter-color-math"></span>
-                    <span class="chapter-title" data-zh="数学与统计学">Math &amp; Statistics</span>
-                </div>
-                <div class="chapter-body">
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/fourier-transform.html">Fourier Transform</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/Fourier Transform.pdf">[pdf]</a>
-                        <span class="entry-desc">The winding machine intuition → integral formula</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/constrained-optimization.html">Constrained Optimization</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/Constraint Optimization Problem.pdf">[pdf]</a>
-                        <span class="entry-desc">Lagrange duality, KKT conditions, and strong duality</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/linear-programming.html">Linear Programming</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/Linear Programming.pdf">[pdf]</a>
-                        <span class="entry-desc">Corner points, geometry, and the simplex algorithm</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/wasserstein-distance.html">Wasserstein Distance</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/Wasserstein Distance.pdf">[pdf]</a>
-                        <span class="entry-desc">Earth mover's view of comparing distributions</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/svd.html">Singular Value Decomposition (SVD)</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/SVD.pdf">[pdf]</a>
-                        <span class="entry-desc">Deriving A = UΣV^T from the eigenvectors of AA^T</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/change-point-detection.html">A concise review for change point detection methods</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/ReviewForCPD.pdf">[pdf]</a>
-                        <span class="entry-desc">Finding structural shifts in time series data</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/gaussian-identities.html">Gaussian Identities</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/Gaussian Identities .pdf">[pdf]</a>
-                        <span class="entry-desc">MGF, multivariate proofs, and conditional distributions</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/nonuniform-random-number-generation.html">Nonuniform Random Number Generation</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/Nonuniform Random Number Generation.pdf">[pdf]</a>
-                        <span class="entry-desc">Inversion, acceptance-rejection, and Box-Muller</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/numerical-stability-and-qr-decomposition.html">Numerical Stability and QR Decomposition</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/Numerical Stability and QR Decomposition.pdf">[pdf]</a>
-                        <span class="entry-desc">Condition numbers and why we avoid X^TX</span>
-                    </div>
-                    <div class="book-entry">
-                        <a href="blog/Math & Statistics/plu-decomposition-and-implementation.html">PLU Decomposition and Implementation</a>
-                        <a class="entry-pdf" href="notes/Math & Statistics/PLU Decomposition and Implementation.pdf">[pdf]</a>
-                        <span class="entry-desc">Gaussian elimination as elementary matrices</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chapter 5: Computer Science -->
-            <div class="book-chapter">
-                <div class="chapter-header" onclick="this.parentElement.classList.toggle('open')">
-                    <span class="chapter-toggle">&#9654;</span>
-                    <span class="chapter-color chapter-color-cs"></span>
-                    <span class="chapter-title" data-zh="计算机科学">Computer Science</span>
-                </div>
-                <div class="chapter-body">
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="基础">Fundamentals</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Fundamentals/disjoint-set-union.html">Disjoint Set Union</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Fundamentals/Disjoint Set Union.pdf">[pdf]</a>
-                                <span class="entry-desc">Nearly O(1) connectivity queries with union-find</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Fundamentals/gpu-basics.html">GPU Basics</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Fundamentals/GPU Basics.pdf">[pdf]</a>
-                                <span class="entry-desc">Memory hierarchy, SMs, and how a GPU does a matrix multiplication</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Fundamentals/bits-and-bytes.html">Bits and Bytes</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Fundamentals/Bits And Bytes.pdf">[pdf]</a>
-                                <span class="entry-desc">How floating-point numbers are stored in 32 bits</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Fundamentals/binary-indexed-tree.html">Binary Indexed Tree</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Fundamentals/Binary Indexed Tree.pdf">[pdf]</a>
-                                <span class="entry-desc">O(log n) prefix sums and updates via bit manipulation</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Fundamentals/huffman-encoding.html">Huffman Encoding</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Fundamentals/Huffman Encoding.pdf">[pdf]</a>
-                                <span class="entry-desc">Building optimal prefix codes for lossless compression</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Fundamentals/dijkstra-algorithm.html">Dijkstra's Algorithm</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Fundamentals/Dijkstra Algorithm.pdf">[pdf]</a>
-                                <span class="entry-desc">Heap-based shortest path with correctness proof</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="subtopic">
-                        <div class="subtopic-heading" onclick="this.parentElement.classList.toggle('open')">
-                            <span class="subtopic-toggle">&#9654;</span><span data-zh="力扣风格题目">Leetcode Style Question</span>
-                        </div>
-                        <div class="subtopic-entries">
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Leetcode Style Question/partition-equal-subset-sum.html">416. Partition Equal Subset Sum</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Leetcode Style Question/416 Partition Equal Subset Sum.pdf">[pdf]</a>
-                                <span class="entry-desc">Brute force → memoization → bottom-up DP</span>
-                            </div>
-                            <div class="book-entry">
-                                <a href="blog/Computer Science/Leetcode Style Question/linked-list-cycle-ii.html">142. Linked List Cycle II</a>
-                                <a class="entry-pdf" href="notes/Computer Science/Leetcode Style Question/142 Linked List Cycle II.pdf">[pdf]</a>
-                                <span class="entry-desc">Floyd's algorithm: why reset-to-head works</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div id="notes-controls" class="notes-controls"></div>
+        <div id="notes-book"></div>
 
         <div class="random-explore">
             <div class="random-explore-header">
-                <h3>Explore Randomly</h3>
-                <button class="random-refresh" onclick="shuffleRandomCards()">
+                <h3 data-zh="随机探索">Explore Randomly</h3>
+                <button type="button" class="random-refresh" id="random-refresh-btn">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-                    Shuffle
+                    <span data-zh="换一批">Shuffle</span>
                 </button>
             </div>
             <div class="random-cards" id="random-cards"></div>
         </div>
 
-        <div class="notes-timeline">
-            <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 24px;">Explore by Timeline</h3>
-
-            <div style="margin-bottom: 24px;">
-                <div style="font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px;">2025</div>
-                <div class="timeline-bar">
-                    <a href="blog/LLM/Architecture/multi-head-attention-and-variants.html" class="timeline-dot" data-topic="llm" style="left: 16.67%"><span class="timeline-tooltip">Multi-Head Attention and Variants</span></a>
-                    <a href="blog/Math & Statistics/change-point-detection.html" class="timeline-dot" data-topic="math" style="left: 33.33%"><span class="timeline-tooltip">Change Point Detection Methods</span></a>
-                    <a href="blog/Computer Science/Leetcode Style Question/linked-list-cycle-ii.html" class="timeline-dot" data-topic="cs" style="left: 50%"><span class="timeline-tooltip">142. Linked List Cycle II</span></a>
-                    <a href="blog/LLM/Architecture/perplexity.html" class="timeline-dot" data-topic="llm" style="left: 66.67%"><span class="timeline-tooltip">Perplexity</span></a>
-                    <a href="blog/LLM/Architecture/linear-self-attention.html" class="timeline-dot" data-topic="llm" style="left: 83.33%"><span class="timeline-tooltip">Linear Self-Attention</span></a>
-                </div>
-                <div class="timeline-labels">
-                    <span>Dec 1</span>
-                    <span>Dec 31</span>
-                </div>
-            </div>
-
-            <div>
-                <div style="font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px;">2026</div>
-                <div class="timeline-bar">
-                    <a href="blog/Machine Learning/Classic ML/shap-and-lime.html" class="timeline-dot" data-topic="machine-learning" style="left: 2.5%"><span class="timeline-tooltip">SHAP and LIME</span></a>
-                    <a href="blog/LLM/Architecture/ffn-and-moes.html" class="timeline-dot" data-topic="llm" style="left: 4.4%"><span class="timeline-tooltip">FFN and Mixture of Experts</span></a>
-                    <a href="blog/Computer Science/Leetcode Style Question/partition-equal-subset-sum.html" class="timeline-dot" data-topic="cs" style="left: 6.3%"><span class="timeline-tooltip">416. Partition Equal Subset Sum</span></a>
-                    <a href="blog/LLM/Architecture/massive-attention-and-attention-sink.html" class="timeline-dot" data-topic="llm" style="left: 8.1%"><span class="timeline-tooltip">Massive Attention and Attention Sink</span></a>
-                    <a href="blog/LLM/Training & Inference/rlhf.html" class="timeline-dot" data-topic="llm" style="left: 10.0%"><span class="timeline-tooltip">RLHF</span></a>
-                    <a href="blog/Math & Statistics/fourier-transform.html" class="timeline-dot" data-topic="math" style="left: 11.9%"><span class="timeline-tooltip">Fourier Transform</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/slerp-model-merging.html" class="timeline-dot" data-topic="machine-learning" style="left: 13.8%"><span class="timeline-tooltip">SLERP for Model Merging</span></a>
-                    <a href="blog/LLM/Architecture/flash-attention.html" class="timeline-dot" data-topic="llm" style="left: 15.7%"><span class="timeline-tooltip">FlashAttention</span></a>
-                    <a href="blog/Computer Science/Fundamentals/dijkstra-algorithm.html" class="timeline-dot" data-topic="cs" style="left: 17.6%"><span class="timeline-tooltip">Dijkstra's Algorithm</span></a>
-                    <a href="blog/LLM/Training & Inference/rag.html" class="timeline-dot" data-topic="llm" style="left: 19.4%"><span class="timeline-tooltip">RAG</span></a>
-                    <a href="blog/LLM/Training & Inference/direct-preference-optimization.html" class="timeline-dot" data-topic="llm" style="left: 21.3%"><span class="timeline-tooltip">Direct Preference Optimization</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/contrastive-learning.html" class="timeline-dot" data-topic="machine-learning" style="left: 23.2%"><span class="timeline-tooltip">Contrastive Learning</span></a>
-                    <a href="blog/LLM/Interpretability & Safety/polysemanticity-and-superposition.html" class="timeline-dot" data-topic="llm" style="left: 25.1%"><span class="timeline-tooltip">Polysemanticity and Superposition</span></a>
-                    <a href="blog/LLM/Interpretability & Safety/text-watermarking.html" class="timeline-dot" data-topic="llm" style="left: 27.0%"><span class="timeline-tooltip">Text Watermarking</span></a>
-                    <a href="blog/Computer Science/Fundamentals/bits-and-bytes.html" class="timeline-dot" data-topic="cs" style="left: 28.9%"><span class="timeline-tooltip">Bits and Bytes</span></a>
-                    <a href="blog/LLM/Training & Inference/speculative-decoding.html" class="timeline-dot" data-topic="llm" style="left: 30.7%"><span class="timeline-tooltip">Speculative Decoding</span></a>
-                    <a href="blog/Computer Science/Fundamentals/binary-indexed-tree.html" class="timeline-dot" data-topic="cs" style="left: 32.6%"><span class="timeline-tooltip">Binary Indexed Tree</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/shallow-and-deep-neural-networks.html" class="timeline-dot" data-topic="machine-learning" style="left: 34.5%"><span class="timeline-tooltip">Shallow and Deep Neural Networks</span></a>
-                    <a href="blog/Math & Statistics/constrained-optimization.html" class="timeline-dot" data-topic="math" style="left: 36.4%"><span class="timeline-tooltip">Constrained Optimization</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/backpropagation.html" class="timeline-dot" data-topic="machine-learning" style="left: 38.3%"><span class="timeline-tooltip">Backpropagation</span></a>
-                    <a href="blog/Computer Science/Fundamentals/disjoint-set-union.html" class="timeline-dot" data-topic="cs" style="left: 40.1%"><span class="timeline-tooltip">Disjoint Set Union</span></a>
-                    <a href="blog/Generative AI/gan.html" class="timeline-dot" data-topic="genai" style="left: 42.0%"><span class="timeline-tooltip">Generative Adversarial Networks</span></a>
-                    <a href="blog/Generative AI/conditional-and-style-gan.html" class="timeline-dot" data-topic="genai" style="left: 43.9%"><span class="timeline-tooltip">Conditional and Style GAN</span></a>
-                    <a href="blog/Generative AI/vae.html" class="timeline-dot" data-topic="genai" style="left: 45.8%"><span class="timeline-tooltip">Variational Autoencoders</span></a>
-                    <a href="blog/Generative AI/normalizing-flow.html" class="timeline-dot" data-topic="genai" style="left: 47.7%"><span class="timeline-tooltip">Normalizing Flow</span></a>
-                    <a href="blog/Generative AI/diffusion.html" class="timeline-dot" data-topic="genai" style="left: 49.6%"><span class="timeline-tooltip">Diffusion Models</span></a>
-                    <a href="blog/Machine Learning/Classic ML/gaussian-mixture-model-and-em-algorithm.html" class="timeline-dot" data-topic="machine-learning" style="left: 51.4%"><span class="timeline-tooltip">Gaussian Mixture Model and EM</span></a>
-                    <a href="blog/Math & Statistics/linear-programming.html" class="timeline-dot" data-topic="math" style="left: 53.3%"><span class="timeline-tooltip">Linear Programming</span></a>
-                    <a href="blog/Math & Statistics/wasserstein-distance.html" class="timeline-dot" data-topic="math" style="left: 55.2%"><span class="timeline-tooltip">Wasserstein Distance</span></a>
-                    <a href="blog/Computer Science/Fundamentals/huffman-encoding.html" class="timeline-dot" data-topic="cs" style="left: 57.1%"><span class="timeline-tooltip">Huffman Encoding</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/from-sgd-to-adam.html" class="timeline-dot" data-topic="machine-learning" style="left: 59.0%"><span class="timeline-tooltip">From SGD to Adam</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/adam-and-adamw.html" class="timeline-dot" data-topic="machine-learning" style="left: 60.9%"><span class="timeline-tooltip">Adam and AdamW</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/sgd-and-implicit-regularization.html" class="timeline-dot" data-topic="machine-learning" style="left: 62.7%"><span class="timeline-tooltip">SGD and Implicit Regularization</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/parameter-initialization.html" class="timeline-dot" data-topic="machine-learning" style="left: 64.6%"><span class="timeline-tooltip">Parameter Initialization</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/residual-connections.html" class="timeline-dot" data-topic="machine-learning" style="left: 66.5%"><span class="timeline-tooltip">Residual Connections</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/bias-variance-trade-off-and-double-descent.html" class="timeline-dot" data-topic="machine-learning" style="left: 68.4%"><span class="timeline-tooltip">Bias-Variance Trade-off and Double Descent</span></a>
-                    <a href="blog/Machine Learning/Classic ML/e2e-machine-learning-project.html" class="timeline-dot" data-topic="machine-learning" style="left: 70.3%"><span class="timeline-tooltip">E2E Machine Learning Project Checklist</span></a>
-                    <a href="blog/Machine Learning/Retrieval & Recommendation/dense-retrieval.html" class="timeline-dot" data-topic="machine-learning" style="left: 72.1%"><span class="timeline-tooltip">Dense Retrieval</span></a>
-                    <a href="blog/Machine Learning/Retrieval & Recommendation/sparse-retrieval.html" class="timeline-dot" data-topic="machine-learning" style="left: 74.0%"><span class="timeline-tooltip">Sparse Retrieval</span></a>
-                    <a href="blog/Machine Learning/Retrieval & Recommendation/learning-to-rank-algorithms.html" class="timeline-dot" data-topic="machine-learning" style="left: 75.9%"><span class="timeline-tooltip">Learning to Rank Algorithms</span></a>
-                    <a href="blog/Machine Learning/Retrieval & Recommendation/ltr-pipeline.html" class="timeline-dot" data-topic="machine-learning" style="left: 77.8%"><span class="timeline-tooltip">LTR Pipeline</span></a>
-                    <a href="blog/Math & Statistics/svd.html" class="timeline-dot" data-topic="math" style="left: 79.7%"><span class="timeline-tooltip">Singular Value Decomposition</span></a>
-                    <a href="blog/Machine Learning/Deep Learning/rnns-and-attention.html" class="timeline-dot" data-topic="machine-learning" style="left: 81.6%"><span class="timeline-tooltip">RNNs and Attention</span></a>
-                    <a href="blog/Machine Learning/Classic ML/linear-regression.html" class="timeline-dot" data-topic="machine-learning" style="left: 83.4%"><span class="timeline-tooltip">Linear Regression</span></a>
-                    <a href="blog/Machine Learning/Classic ML/arima.html" class="timeline-dot" data-topic="machine-learning" style="left: 85.3%"><span class="timeline-tooltip">ARIMA</span></a>
-                    <a href="blog/Math & Statistics/gaussian-identities.html" class="timeline-dot" data-topic="math" style="left: 87.2%"><span class="timeline-tooltip">Gaussian Identities</span></a>
-                    <a href="blog/Math & Statistics/nonuniform-random-number-generation.html" class="timeline-dot" data-topic="math" style="left: 89.1%"><span class="timeline-tooltip">Nonuniform Random Number Generation</span></a>
-                    <a href="blog/Math & Statistics/numerical-stability-and-qr-decomposition.html" class="timeline-dot" data-topic="math" style="left: 91.0%"><span class="timeline-tooltip">Numerical Stability and QR Decomposition</span></a>
-                    <a href="blog/Math & Statistics/plu-decomposition-and-implementation.html" class="timeline-dot" data-topic="math" style="left: 92.9%"><span class="timeline-tooltip">PLU Decomposition and Implementation</span></a>
-                    <a href="blog/Machine Learning/Classic ML/kmeans-and-hierarchical-kmeans.html" class="timeline-dot" data-topic="machine-learning" style="left: 94.7%"><span class="timeline-tooltip">K-means and Hierarchical K-means</span></a>
-                    <a href="blog/Computer Science/Fundamentals/gpu-basics.html" class="timeline-dot" data-topic="cs" style="left: 96.6%"><span class="timeline-tooltip">GPU Basics</span></a>
-                    <a href="blog/Machine Learning/Classic ML/pca-and-ppca.html" class="timeline-dot" data-topic="machine-learning" style="left: 98.5%"><span class="timeline-tooltip">PCA and PPCA</span></a>
-                </div>
-                <div class="timeline-labels">
-                    <span>Jan</span>
-                    <span>Present</span>
-                </div>
-            </div>
-        </div>
+        <div class="notes-timeline" id="notes-timeline"></div>
     </section>
 
     <!-- Projects -->
@@ -1814,7 +1461,7 @@
             <h2 data-zh="项目">Projects</h2>
         </div>
 
-        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px;">These are informal projects I built for fun.</p>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px;" data-zh="这些是我出于兴趣动手做的一些非正式项目。">These are informal projects I built for fun.</p>
 
         <div class="projects-timeline">
             <!-- 2026 -->
@@ -1822,28 +1469,28 @@
                 <h3 class="timeline-year-label">2026</h3>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/Sequential-Speculative-Decoding" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/Sequential-Speculative-Decoding" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         Sequential Speculative Decoding
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="一个实现标准投机解码和顺序投机解码的 Python 工具包，用于加速大语言模型推理。">
                         A Python package implementing standard and sequential speculative decoding for accelerating LLM inference.
                     </div>
                 </div>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/Build-a-LLM-From-Scratch" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/Build-a-LLM-From-Scratch" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         Build a LLM From Scratch
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="使用 PyTorch 从零构建并训练一个 GPT-2 模型。">
                         Built a GPT-2 from scratch in PyTorch.
                     </div>
                 </div>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/Fine-Tuning-Qwen2.5-Coder-3B-Instruct" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/Fine-Tuning-Qwen2.5-Coder-3B-Instruct" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         Fine-Tuning Qwen2.5 Coder with LoRA
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="使用 LoRA 对 Qwen2.5-Coder-3B-Instruct 进行参数高效微调。">
                         Fine-tuning Qwen2.5-Coder-3B-Instruct using LoRA.
                     </div>
                 </div>
@@ -1854,55 +1501,55 @@
                 <h3 class="timeline-year-label">2025</h3>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/CartPole" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/CartPole" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         CartPole
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="强化学习入门实践：实现 REINFORCE、DQN 与 Double DQN 算法来控制倒立摆平衡。">
                         "Hello world" for RL: REINFORCE, DQN, and Double DQN for balancing cart pole.
                     </div>
                 </div>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/HangmanGame" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/HangmanGame" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         Deep Learning Hangman Game
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="训练深度循环神经网络（RNN）来玩猜词游戏 Hangman。">
                        Train deep recurrent neural networks (RNNs) to play the word-guessing game.
                     </div>
                 </div>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/WeatherForecasting" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/WeatherForecasting" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         Weather Forecasting
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="基于机器学习模型的时间序列天气预测项目。">
                         Time series forecasting for weather prediction using machine learning models.
                     </div>
                 </div>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/StockClustering" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/StockClustering" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         Stock Clustering
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="基于日收益率对股票进行聚类，构建均衡的投资组合分组。">
                         Cluster stocks using daily returns to produce balanced investment groups.
                     </div>
                 </div>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/Signal-Predictive-Power-Evaluation" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/Signal-Predictive-Power-Evaluation" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         Signal Predictive Power Evaluation
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="评估并分析金融数据中各类信号的预测能力。">
                         Evaluate and analyze the predictive power of signals in financial data.
                     </div>
                 </div>
 
                 <div class="timeline-project">
-                    <a href="https://github.com/Yijin-Zeng/E-CommerceOrderCancellationPrediction" target="_blank" class="project-title-link">
+                    <a href="https://github.com/Yijin-Zeng/E-CommerceOrderCancellationPrediction" target="_blank" rel="noopener noreferrer" class="project-title-link">
                         E-Commerce Order Cancellation Prediction
                     </a>
-                    <div class="project-description">
+                    <div class="project-description" data-zh="在高度不平衡的真实电商数据集上预测订单取消行为。">
                         Predict order cancellation with highly imbalanced datasets for real-world impact.
                     </div>
                 </div>
@@ -1925,7 +1572,7 @@
                         <span class="entry-title">StatML CDT Internal Seminar</span>
                         <span class="entry-date" data-zh="2025年1月">Jan 2025</span>
                     </div>
-                    <div class="entry-detail" data-zh="我在StatML CDT（博士培养中心）分享了机器学习中处理缺失数据的现代方法。">I presented on modern techniques for handling missing data in machine learning at the StatML Centre for Doctoral Training (CDT)</div>
+                    <div class="entry-detail" data-zh="我在StatML CDT（博士培养中心）分享了机器学习中处理缺失数据的现代方法。">I presented on modern techniques for handling missing data in machine learning at the StatML Centre for Doctoral Training (CDT).</div>
                 </div>
             </div>
 
@@ -1975,7 +1622,7 @@
             <div class="entry-separated">
                 <div class="entry">
                     <div class="entry-top">
-                        <span class="entry-title">Introduction to Variational Auto Encoder <a href="https://anthology-of-data.science/resources/prince2023udl.pdf" target="_blank" style="color: var(--text-light); margin-left: 12px; display: inline-flex; align-items: center; transition: color 0.2s;" title="View paper"><svg style="width: 24px; height: 24px; fill: currentColor;" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
+                        <span class="entry-title">Introduction to Variational Auto Encoder <a href="https://anthology-of-data.science/resources/prince2023udl.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--text-light); margin-left: 10px; display: inline-flex; align-items: center; vertical-align: middle; transition: color 0.2s;" title="View paper"><svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
                     </div>
                     <div class="entry-subtitle" data-zh="探讨变分自编码器（VAE）在生成式建模中学习潜在表示的理论与应用。">Exploring the theory and applications of variational autoencoders for learning latent representations in generative modeling.</div>
                 </div>
@@ -1984,7 +1631,7 @@
             <div class="entry-separated">
                 <div class="entry">
                     <div class="entry-top">
-                        <span class="entry-title">Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning <a href="https://arxiv.org/abs/2203.02053" target="_blank" style="color: var(--text-light); margin-left: 12px; display: inline-flex; align-items: center; transition: color 0.2s;" title="View paper"><svg style="width: 24px; height: 24px; fill: currentColor;" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
+                        <span class="entry-title">Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning <a href="https://arxiv.org/abs/2203.02053" target="_blank" rel="noopener noreferrer" style="color: var(--text-light); margin-left: 10px; display: inline-flex; align-items: center; vertical-align: middle; transition: color 0.2s;" title="View paper"><svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
                     </div>
                     <div class="entry-subtitle" data-zh="剖析多模态学习与对比学习方法中，不同模态之间存在的表示差异（modality gap）。">Understanding representation gaps between different modalities in multi-modal learning and contrastive approaches.</div>
                 </div>
@@ -1993,7 +1640,7 @@
             <div class="entry-separated">
                 <div class="entry">
                     <div class="entry-top">
-                        <span class="entry-title">AdamW <a href="https://arxiv.org/abs/1711.05101" target="_blank" style="color: var(--text-light); margin-left: 12px; display: inline-flex; align-items: center; transition: color 0.2s;" title="View paper"><svg style="width: 24px; height: 24px; fill: currentColor;" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
+                        <span class="entry-title">AdamW <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener noreferrer" style="color: var(--text-light); margin-left: 10px; display: inline-flex; align-items: center; vertical-align: middle; transition: color 0.2s;" title="View paper"><svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a></span>
                     </div>
                     <div class="entry-subtitle" data-zh="介绍Adam优化器中的解耦权重衰减（decoupled weight decay）正则化方法，用于提升深度学习模型的泛化能力。">Decoupled weight decay regularization in the Adam optimizer for improved generalization in deep learning.</div>
                 </div>
@@ -2008,223 +1655,459 @@
 
 </div>
 
+<script src="notes-data.js"></script>
 <script>
-    var links = document.querySelectorAll('.nav-tabs a');
-    var sections = document.querySelectorAll('.section');
+    (function() {
+        var links = document.querySelectorAll('.nav-tabs a');
+        var sections = document.querySelectorAll('.section');
+        var validSections = ['home', 'experience', 'publications', 'notes', 'projects', 'engagement'];
+        var anchorMap = { packages: 'publications' };
+        var isZh = false;
 
-    function switchTo(target) {
-        sections.forEach(function(s) { s.classList.remove('visible'); });
-        links.forEach(function(a) { a.classList.remove('active'); });
-        document.getElementById(target).classList.add('visible');
-        document.querySelector('.nav-tabs a[data-section="' + target + '"]').classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    links.forEach(function(link) {
-        link.addEventListener('click', function() {
-            switchTo(this.getAttribute('data-section'));
-        });
-    });
-
-    document.querySelectorAll('.stat-item[data-section]').forEach(function(el) {
-        el.addEventListener('click', function() {
-            switchTo(this.getAttribute('data-section'));
-        });
-    });
-
-    document.addEventListener('click', function(e) {
-        var link = e.target.closest('.tab-link');
-        if (link) {
-            e.preventDefault();
-            switchTo(link.getAttribute('data-section'));
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
-    });
 
-    // Notes book entry click (navigate to page)
-    document.querySelectorAll('.book-entry').forEach(function(entry) {
-        entry.addEventListener('click', function(e) {
-            if (e.target.tagName === 'A') return;
-            var link = this.querySelector('a');
-            if (link) window.location.href = link.href;
-        });
-        entry.style.cursor = 'pointer';
-    });
+        function switchTo(target, opts) {
+            opts = opts || {};
+            var updateHash = opts.updateHash !== false;
+            var anchor = opts.anchor || null;
 
-    // Random explore cards
-    var allNotes = [
-        { title: "Multi-Head Attention and Variants", url: "blog/LLM/Architecture/multi-head-attention-and-variants.html", desc: "KV cache bottleneck and grouped query attention", topic: "LLM", color: "#dc2626" },
-        { title: "Linear Self-Attention", url: "blog/LLM/Architecture/linear-self-attention.html", desc: "O(n²) → O(n) by reordering matrix multiplication", topic: "LLM", color: "#dc2626" },
-        { title: "FlashAttention", url: "blog/LLM/Architecture/flash-attention.html", desc: "IO-aware exact attention via block-wise computation", topic: "LLM", color: "#dc2626" },
-        { title: "Massive Attention and Attention Sink", url: "blog/LLM/Architecture/massive-attention-and-attention-sink.html", desc: "Why LLMs dump attention onto the first token", topic: "LLM", color: "#dc2626" },
-        { title: "FFN and Mixture of Experts", url: "blog/LLM/Architecture/ffn-and-moes.html", desc: "Sparse expert routing for more capacity, same compute", topic: "LLM", color: "#dc2626" },
-        { title: "Perplexity", url: "blog/LLM/Architecture/perplexity.html", desc: "What perplexity actually means as a metric", topic: "LLM", color: "#dc2626" },
-        { title: "RLHF", url: "blog/LLM/Training & Inference/rlhf.html", desc: "Reward modelling → PPO for instruction following", topic: "LLM", color: "#dc2626" },
-        { title: "Direct Preference Optimization", url: "blog/LLM/Training & Inference/direct-preference-optimization.html", desc: "Alignment as supervised classification, no reward model needed", topic: "LLM", color: "#dc2626" },
-        { title: "Speculative Decoding", url: "blog/LLM/Training & Inference/speculative-decoding.html", desc: "Draft model + parallel verification, lossless speedup", topic: "LLM", color: "#dc2626" },
-        { title: "Polysemanticity and Superposition", url: "blog/LLM/Interpretability & Safety/polysemanticity-and-superposition.html", desc: "Why neurons fire for unrelated concepts", topic: "LLM", color: "#dc2626" },
-        { title: "RAG", url: "blog/LLM/Training & Inference/rag.html", desc: "Chunking, embedding, and HNSW retrieval", topic: "LLM", color: "#dc2626" },
-        { title: "Text Watermarking", url: "blog/LLM/Interpretability & Safety/text-watermarking.html", desc: "Detecting AI-generated text via statistical signals", topic: "LLM", color: "#dc2626" },
-        { title: "Backpropagation", url: "blog/Machine Learning/Deep Learning/backpropagation.html", desc: "Chain rule, numerator layout, and batch gradients", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Shallow and Deep Neural Networks", url: "blog/Machine Learning/Deep Learning/shallow-and-deep-neural-networks.html", desc: "Universal approximation and exponential expressiveness", topic: "Machine Learning", color: "#2563eb" },
-        { title: "SLERP for Model Merging", url: "blog/Machine Learning/Deep Learning/slerp-model-merging.html", desc: "Spherical interpolation of weight matrices", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Contrastive Learning", url: "blog/Machine Learning/Deep Learning/contrastive-learning.html", desc: "CLIP, pairwise loss, and triplet loss", topic: "Machine Learning", color: "#2563eb" },
-        { title: "From SGD to Adam", url: "blog/Machine Learning/Deep Learning/from-sgd-to-adam.html", desc: "Why each piece of Adam exists", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Adam and AdamW", url: "blog/Machine Learning/Deep Learning/adam-and-adamw.html", desc: "Why L2 loss breaks Adam, and AdamW's fix", topic: "Machine Learning", color: "#2563eb" },
-        { title: "SGD and Implicit Regularization", url: "blog/Machine Learning/Deep Learning/sgd-and-implicit-regularization.html", desc: "Why gradient descent secretly regularizes itself", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Parameter Initialization", url: "blog/Machine Learning/Deep Learning/parameter-initialization.html", desc: "Why He initialization keeps variance stable", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Residual Connections", url: "blog/Machine Learning/Deep Learning/residual-connections.html", desc: "Why one extra addition makes depth trainable", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Bias-Variance Trade-off and Double Descent", url: "blog/Machine Learning/Deep Learning/bias-variance-trade-off-and-double-descent.html", desc: "Why bigger models can generalize better", topic: "Machine Learning", color: "#2563eb" },
-        { title: "SHAP and LIME", url: "blog/Machine Learning/Classic ML/shap-and-lime.html", desc: "Model-agnostic feature attribution methods", topic: "Machine Learning", color: "#2563eb" },
-        { title: "PCA and PPCA", url: "blog/Machine Learning/Classic ML/pca-and-ppca.html", desc: "Eigenvectors, the Lagrangian, and a probabilistic view", topic: "Machine Learning", color: "#2563eb" },
-        { title: "K-means and Hierarchical K-means", url: "blog/Machine Learning/Classic ML/kmeans-and-hierarchical-kmeans.html", desc: "K-means++, choosing k, and why hierarchical splits help", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Gaussian Mixture Model and EM Algorithm", url: "blog/Machine Learning/Classic ML/gaussian-mixture-model-and-em-algorithm.html", desc: "Why K-means fails and EM fixes it", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Generative Adversarial Networks", url: "blog/Generative AI/gan.html", desc: "Minmax games, mode collapse, and why Wasserstein helps", topic: "Generative AI", color: "#16a34a" },
-        { title: "Conditional and Style GAN", url: "blog/Generative AI/conditional-and-style-gan.html", desc: "Controlling what a GAN generates", topic: "Generative AI", color: "#16a34a" },
-        { title: "Variational Autoencoders", url: "blog/Generative AI/vae.html", desc: "From Gaussian mixtures to the ELBO", topic: "Generative AI", color: "#16a34a" },
-        { title: "Normalizing Flow", url: "blog/Generative AI/normalizing-flow.html", desc: "Exact likelihoods via invertible transformations", topic: "Generative AI", color: "#16a34a" },
-        { title: "Diffusion Models", url: "blog/Generative AI/diffusion.html", desc: "From pure noise to images, derived fully", topic: "Generative AI", color: "#16a34a" },
-        { title: "Fourier Transform", url: "blog/Math & Statistics/fourier-transform.html", desc: "Decomposing signals into frequency components", topic: "Math & Statistics", color: "#eab308" },
-        { title: "Constrained Optimization", url: "blog/Math & Statistics/constrained-optimization.html", desc: "Lagrange duality, KKT conditions, and strong duality", topic: "Math & Statistics", color: "#eab308" },
-        { title: "Linear Programming", url: "blog/Math & Statistics/linear-programming.html", desc: "Corner points, geometry, and the simplex algorithm", topic: "Math & Statistics", color: "#eab308" },
-        { title: "Wasserstein Distance", url: "blog/Math & Statistics/wasserstein-distance.html", desc: "Earth mover's view of comparing distributions", topic: "Math & Statistics", color: "#eab308" },
-        { title: "Disjoint Set Union", url: "blog/Computer Science/Fundamentals/disjoint-set-union.html", desc: "Nearly O(1) connectivity queries with union-find", topic: "Computer Science", color: "#d97706" },
-        { title: "GPU Basics", url: "blog/Computer Science/Fundamentals/gpu-basics.html", desc: "Memory hierarchy, SMs, and how a GPU does a matrix multiplication", topic: "Computer Science", color: "#d97706" },
-        { title: "Bits and Bytes", url: "blog/Computer Science/Fundamentals/bits-and-bytes.html", desc: "How floating-point numbers are stored in memory", topic: "Computer Science", color: "#d97706" },
-        { title: "Binary Indexed Tree", url: "blog/Computer Science/Fundamentals/binary-indexed-tree.html", desc: "O(log n) prefix sums and updates via bit manipulation", topic: "Computer Science", color: "#d97706" },
-        { title: "Huffman Encoding", url: "blog/Computer Science/Fundamentals/huffman-encoding.html", desc: "Building optimal prefix codes for lossless compression", topic: "Computer Science", color: "#d97706" },
-        { title: "Dijkstra's Algorithm", url: "blog/Computer Science/Fundamentals/dijkstra-algorithm.html", desc: "Heap-based shortest path with correctness proof", topic: "Computer Science", color: "#d97706" },
-        { title: "416. Partition Equal Subset Sum", url: "blog/Computer Science/Leetcode Style Question/partition-equal-subset-sum.html", desc: "Brute force → memoization → bottom-up DP", topic: "Computer Science", color: "#d97706" },
-        { title: "142. Linked List Cycle II", url: "blog/Computer Science/Leetcode Style Question/linked-list-cycle-ii.html", desc: "Floyd's algorithm: why reset-to-head works", topic: "Computer Science", color: "#d97706" },
-        { title: "Change Point Detection Methods", url: "blog/Math & Statistics/change-point-detection.html", desc: "Finding structural shifts in time series data", topic: "Math & Statistics", color: "#eab308" },
-        { title: "E2E Machine Learning Project Checklist", url: "blog/Machine Learning/Classic ML/e2e-machine-learning-project.html", desc: "A 7-step checklist from framing the problem to production", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Dense Retrieval", url: "blog/Machine Learning/Retrieval & Recommendation/dense-retrieval.html", desc: "Bi-encoders, cross-encoders, and late-interaction (ColBERT)", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Sparse Retrieval", url: "blog/Machine Learning/Retrieval & Recommendation/sparse-retrieval.html", desc: "TF-IDF, BM25, and sparse-but-semantic SPLADE", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Learning to Rank Algorithms", url: "blog/Machine Learning/Retrieval & Recommendation/learning-to-rank-algorithms.html", desc: "Pointwise, pairwise, and listwise losses", topic: "Machine Learning", color: "#2563eb" },
-        { title: "LTR Pipeline", url: "blog/Machine Learning/Retrieval & Recommendation/ltr-pipeline.html", desc: "From implicit feedback to NDCG, end to end", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Singular Value Decomposition (SVD)", url: "blog/Math & Statistics/svd.html", desc: "Deriving A = UΣV^T from the eigenvectors of AA^T", topic: "Math & Statistics", color: "#eab308" },
-        { title: "RNNs and Attention", url: "blog/Machine Learning/Deep Learning/rnns-and-attention.html", desc: "LSTM, GRU, and Bahdanau attention before Transformers", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Linear Regression", url: "blog/Machine Learning/Classic ML/linear-regression.html", desc: "Estimation, projection, and the Gauss-Markov theorem", topic: "Machine Learning", color: "#2563eb" },
-        { title: "ARIMA", url: "blog/Machine Learning/Classic ML/arima.html", desc: "White noise, MA, AR, and differencing for time series", topic: "Machine Learning", color: "#2563eb" },
-        { title: "Gaussian Identities", url: "blog/Math & Statistics/gaussian-identities.html", desc: "MGF, multivariate proofs, and conditional distributions", topic: "Math & Statistics", color: "#eab308" },
-        { title: "Nonuniform Random Number Generation", url: "blog/Math & Statistics/nonuniform-random-number-generation.html", desc: "Inversion, acceptance-rejection, and Box-Muller", topic: "Math & Statistics", color: "#eab308" },
-        { title: "Numerical Stability and QR Decomposition", url: "blog/Math & Statistics/numerical-stability-and-qr-decomposition.html", desc: "Condition numbers and why we avoid X^TX", topic: "Math & Statistics", color: "#eab308" },
-        { title: "PLU Decomposition and Implementation", url: "blog/Math & Statistics/plu-decomposition-and-implementation.html", desc: "Gaussian elimination as elementary matrices", topic: "Math & Statistics", color: "#eab308" }
-    ];
+            if (anchorMap[target]) {
+                anchor = target;
+                target = anchorMap[target];
+            }
+            if (validSections.indexOf(target) === -1) {
+                target = 'home';
+            }
 
-    function shuffleRandomCards() {
-        var shuffled = allNotes.slice().sort(function() { return Math.random() - 0.5; });
-        var picked = shuffled.slice(0, 3);
-        var container = document.getElementById('random-cards');
-        container.innerHTML = picked.map(function(note) {
-            return '<div class="random-card" style="border-left-color:' + note.color + '" onclick="window.location.href=\'' + note.url + '\'">' +
-                '<div class="random-card-tag">' + note.topic + '</div>' +
-                '<div class="random-card-title">' + note.title + '</div>' +
-                '<div class="random-card-desc">' + note.desc + '</div>' +
-                '</div>';
-        }).join('');
-    }
+            sections.forEach(function(s) { s.classList.remove('visible'); });
+            links.forEach(function(a) { a.classList.remove('active'); });
 
-    shuffleRandomCards();
+            var sectionEl = document.getElementById(target);
+            var navEl = document.querySelector('.nav-tabs a[data-section="' + target + '"]');
+            if (sectionEl) sectionEl.classList.add('visible');
+            if (navEl) navEl.classList.add('active');
 
-    // Read more toggle (home page)
-    var readMoreBtn = document.getElementById('read-more-btn');
-    var introMore = document.getElementById('intro-more');
-    var readMoreLabels = {
-        more: { en: 'Read more about my PhD research and my passions ↓', zh: '阅读更多关于我的博士研究和兴趣爱好 ↓' },
-        less: { en: 'Show less ↑', zh: '收起 ↑' }
-    };
-    function updateReadMoreLabel() {
-        var state = introMore.classList.contains('visible') ? 'less' : 'more';
-        readMoreBtn.textContent = readMoreLabels[state][isZh ? 'zh' : 'en'];
-    }
-    readMoreBtn.addEventListener('click', function() {
-        introMore.classList.toggle('visible');
-        updateReadMoreLabel();
-    });
-
-
-
-    // Language toggle
-    var langBtn = document.getElementById('lang-toggle');
-    var langSpans = langBtn.querySelectorAll('span');
-    var isZh = false;
-
-    langBtn.addEventListener('click', function() {
-        isZh = !isZh;
-        langSpans[0].classList.toggle('lang-active', !isZh);
-        langSpans[1].classList.toggle('lang-active', isZh);
-        document.querySelectorAll('[data-zh]').forEach(function(el) {
-            if (isZh) {
-                if (!el.getAttribute('data-en')) {
-                    el.setAttribute('data-en', el.innerHTML);
+            if (updateHash) {
+                var newHash = '#' + (anchor || target);
+                if (window.location.hash !== newHash) {
+                    if (history.pushState) {
+                        history.pushState(null, '', newHash);
+                    } else {
+                        window.location.hash = newHash;
+                    }
                 }
-                el.innerHTML = el.getAttribute('data-zh');
-            } else {
-                if (el.getAttribute('data-en')) {
+            }
+
+            if (anchor) {
+                var anchorEl = document.getElementById(anchor);
+                if (anchorEl) {
+                    setTimeout(function() {
+                        anchorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 30);
+                    return;
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function applyHashFromLocation() {
+            var raw = (window.location.hash || '').replace(/^#/, '').trim();
+            if (!raw) {
+                switchTo('home', { updateHash: false });
+                return;
+            }
+            switchTo(raw, { updateHash: false });
+        }
+
+        links.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchTo(this.getAttribute('data-section'));
+            });
+        });
+
+        document.querySelectorAll('.stat-item[data-section]').forEach(function(el) {
+            function activate() {
+                switchTo(el.getAttribute('data-section'), {
+                    anchor: el.getAttribute('data-anchor') || null
+                });
+            }
+            el.addEventListener('click', activate);
+            el.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    activate();
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            var link = e.target.closest('.tab-link');
+            if (link) {
+                e.preventDefault();
+                switchTo(link.getAttribute('data-section'));
+            }
+        });
+
+        window.addEventListener('hashchange', applyHashFromLocation);
+
+        // Notes rendering from NOTES_CONFIG
+        var cfg = window.NOTES_CONFIG || { CHAPTERS: [], NOTES: [] };
+        var allNotes = cfg.NOTES || [];
+        var chapters = cfg.CHAPTERS || [];
+        var chapterById = {};
+        chapters.forEach(function(ch) { chapterById[ch.id] = ch; });
+
+        var notesCountEl = document.getElementById('notes-stat-count');
+        if (notesCountEl) {
+            notesCountEl.setAttribute('data-target', String(allNotes.length));
+        }
+
+        var notesState = {
+            query: '',
+            topic: 'all',
+            allExpanded: false
+        };
+
+        function getChapterTitle(ch) {
+            return isZh ? ch.titleZh : ch.title;
+        }
+
+        function getSubtopicTitle(sub) {
+            return isZh ? sub.titleZh : sub.title;
+        }
+
+        function noteMatches(note) {
+            if (notesState.topic !== 'all' && note.chapter !== notesState.topic) {
+                return false;
+            }
+            if (!notesState.query) return true;
+            var q = notesState.query.toLowerCase();
+            var ch = chapterById[note.chapter];
+            var chText = ch ? (ch.title + ' ' + ch.titleZh + ' ' + ch.shortTitle).toLowerCase() : '';
+            return (
+                note.title.toLowerCase().indexOf(q) !== -1 ||
+                note.desc.toLowerCase().indexOf(q) !== -1 ||
+                chText.indexOf(q) !== -1
+            );
+        }
+
+        function renderNotesControls() {
+            var mount = document.getElementById('notes-controls');
+            if (!mount) return;
+            var searchPlaceholder = isZh ? '按标题、主题或关键词搜索笔记…' : 'Search notes by title, topic, or keyword...';
+            var allLabel = isZh ? '全部' : 'All';
+            var expandLabel = notesState.allExpanded
+                ? (isZh ? '全部折叠' : 'Collapse all')
+                : (isZh ? '全部展开' : 'Expand all');
+
+            var pillsHtml = '<button type="button" class="notes-filter-pill' + (notesState.topic === 'all' ? ' active' : '') + '" data-topic="all">' + escapeHtml(allLabel) + '</button>';
+            chapters.forEach(function(ch) {
+                var active = notesState.topic === ch.id ? ' active' : '';
+                pillsHtml += '<button type="button" class="notes-filter-pill' + active + '" data-topic="' + escapeHtml(ch.id) + '">' +
+                    '<span class="notes-filter-dot" style="background:' + escapeHtml(ch.color) + '"></span>' +
+                    escapeHtml(getChapterTitle(ch)) +
+                    '</button>';
+            });
+
+            mount.innerHTML =
+                '<div class="notes-search-row">' +
+                    '<input type="search" id="notes-search-input" class="notes-search" placeholder="' + escapeHtml(searchPlaceholder) + '" aria-label="' + escapeHtml(searchPlaceholder) + '" value="' + escapeHtml(notesState.query) + '">' +
+                    '<button type="button" id="notes-expand-btn" class="notes-expand-btn">' + escapeHtml(expandLabel) + '</button>' +
+                '</div>' +
+                '<div class="notes-filter-row">' +
+                    pillsHtml +
+                    '<span class="notes-count" id="notes-match-count"></span>' +
+                '</div>';
+
+            var searchInput = document.getElementById('notes-search-input');
+            searchInput.addEventListener('input', function() {
+                notesState.query = this.value.trim();
+                renderNotesBook();
+            });
+
+            document.getElementById('notes-expand-btn').addEventListener('click', function() {
+                notesState.allExpanded = !notesState.allExpanded;
+                this.textContent = notesState.allExpanded
+                    ? (isZh ? '全部折叠' : 'Collapse all')
+                    : (isZh ? '全部展开' : 'Expand all');
+                renderNotesBook();
+            });
+
+            mount.querySelectorAll('.notes-filter-pill').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    notesState.topic = this.getAttribute('data-topic');
+                    mount.querySelectorAll('.notes-filter-pill').forEach(function(b) {
+                        b.classList.toggle('active', b === btn);
+                    });
+                    renderNotesBook();
+                });
+            });
+        }
+
+        function renderEntryHtml(note) {
+            return '<div class="book-entry" data-href="' + escapeHtml(note.url) + '">' +
+                '<a href="' + escapeHtml(note.url) + '">' + escapeHtml(note.title) + '</a>' +
+                '<a class="entry-pdf" href="' + escapeHtml(note.pdf) + '">[pdf]</a>' +
+                '<span class="entry-desc">' + escapeHtml(note.desc) + '</span>' +
+                '</div>';
+        }
+
+        function renderNotesBook() {
+            var book = document.getElementById('notes-book');
+            if (!book) return;
+            var filtered = allNotes.filter(noteMatches);
+            var isFiltering = Boolean(notesState.query || notesState.topic !== 'all');
+            var autoOpen = isFiltering || notesState.allExpanded;
+
+            var countEl = document.getElementById('notes-match-count');
+            if (countEl) {
+                countEl.textContent = isZh
+                    ? (filtered.length + ' / ' + allNotes.length + ' 篇笔记')
+                    : (filtered.length + ' / ' + allNotes.length + ' notes');
+            }
+
+            if (filtered.length === 0) {
+                var emptyText = isZh ? '没有找到匹配的笔记。' : 'No notes match your search.';
+                book.innerHTML = '<div class="notes-empty">' + escapeHtml(emptyText) + '</div>';
+                return;
+            }
+
+            var html = '';
+            chapters.forEach(function(ch) {
+                var chNotes = filtered.filter(function(n) { return n.chapter === ch.id; });
+                if (chNotes.length === 0) return;
+
+                var bodyHtml = '';
+                if (ch.subtopics && ch.subtopics.length > 0) {
+                    ch.subtopics.forEach(function(sub) {
+                        var subNotes = chNotes.filter(function(n) { return n.subtopic === sub.id; });
+                        if (subNotes.length === 0) return;
+                        bodyHtml += '<div class="subtopic' + (autoOpen ? ' open' : '') + '">' +
+                            '<div class="subtopic-heading" role="button" tabindex="0" aria-expanded="' + (autoOpen ? 'true' : 'false') + '">' +
+                                '<span class="subtopic-toggle">&#9654;</span>' +
+                                '<span>' + escapeHtml(getSubtopicTitle(sub)) + '</span>' +
+                            '</div>' +
+                            '<div class="subtopic-entries">' + subNotes.map(renderEntryHtml).join('') + '</div>' +
+                            '</div>';
+                    });
+                } else {
+                    bodyHtml = chNotes.map(renderEntryHtml).join('');
+                }
+
+                html += '<div class="book-chapter' + (autoOpen ? ' open' : '') + '">' +
+                    '<div class="chapter-header" role="button" tabindex="0" aria-expanded="' + (autoOpen ? 'true' : 'false') + '">' +
+                        '<span class="chapter-toggle">&#9654;</span>' +
+                        '<span class="chapter-color ' + escapeHtml(ch.colorClass) + '"></span>' +
+                        '<span class="chapter-title">' + escapeHtml(getChapterTitle(ch)) + '</span>' +
+                        '<span class="chapter-count">' + chNotes.length + '</span>' +
+                    '</div>' +
+                    '<div class="chapter-body">' + bodyHtml + '</div>' +
+                    '</div>';
+            });
+
+            book.innerHTML = html;
+
+            book.querySelectorAll('.chapter-header, .subtopic-heading').forEach(function(header) {
+                function toggle() {
+                    var parent = header.parentElement;
+                    var opened = parent.classList.toggle('open');
+                    header.setAttribute('aria-expanded', opened ? 'true' : 'false');
+                }
+                header.addEventListener('click', toggle);
+                header.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggle();
+                    }
+                });
+            });
+
+            book.querySelectorAll('.book-entry').forEach(function(entry) {
+                entry.addEventListener('click', function(e) {
+                    if (e.target.closest('a')) return;
+                    var href = this.getAttribute('data-href');
+                    if (href) window.location.href = href;
+                });
+            });
+        }
+
+        function shuffleRandomCards() {
+            var pool = allNotes.slice();
+            for (var i = pool.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = pool[i];
+                pool[i] = pool[j];
+                pool[j] = tmp;
+            }
+            var picked = pool.slice(0, 3);
+            var container = document.getElementById('random-cards');
+            if (!container) return;
+            container.innerHTML = picked.map(function(note) {
+                var ch = chapterById[note.chapter] || { shortTitle: '', titleZh: '', color: 'var(--border)' };
+                var tagLabel = isZh ? ch.titleZh : ch.shortTitle;
+                return '<a class="random-card" href="' + escapeHtml(note.url) + '" style="border-left-color:' + escapeHtml(ch.color) + '">' +
+                    '<div class="random-card-tag">' + escapeHtml(tagLabel) + '</div>' +
+                    '<div class="random-card-title">' + escapeHtml(note.title) + '</div>' +
+                    '<div class="random-card-desc">' + escapeHtml(note.desc) + '</div>' +
+                    '</a>';
+            }).join('');
+        }
+
+        function renderTimeline() {
+            var mount = document.getElementById('notes-timeline');
+            if (!mount) return;
+            var heading = isZh ? '按时间线探索' : 'Explore by Timeline';
+            var legendHtml = chapters.map(function(ch) {
+                return '<span class="timeline-legend-item">' +
+                    '<span class="timeline-chip-dot" style="background:' + escapeHtml(ch.color) + '"></span>' +
+                    escapeHtml(isZh ? ch.titleZh : ch.shortTitle) +
+                    '</span>';
+            }).join('');
+
+            var years = [2025, 2026];
+            var yearsHtml = years.map(function(yr) {
+                var items = allNotes
+                    .filter(function(n) { return n.year === yr; })
+                    .sort(function(a, b) { return a.timelineOrder - b.timelineOrder; });
+                var chips = items.map(function(note) {
+                    var ch = chapterById[note.chapter] || { color: 'var(--link)' };
+                    return '<a href="' + escapeHtml(note.url) + '" class="timeline-chip">' +
+                        '<span class="timeline-chip-dot" style="background:' + escapeHtml(ch.color) + '"></span>' +
+                        '<span>' + escapeHtml(note.title) + '</span>' +
+                        '</a>';
+                }).join('');
+                return '<div class="timeline-year-group">' +
+                    '<div class="timeline-year-title">' + yr + ' (' + items.length + ')</div>' +
+                    '<div class="timeline-chips">' + chips + '</div>' +
+                    '</div>';
+            }).join('');
+
+            mount.innerHTML =
+                '<div class="timeline-header-row">' +
+                    '<h3>' + escapeHtml(heading) + '</h3>' +
+                    '<div class="timeline-legend">' + legendHtml + '</div>' +
+                '</div>' +
+                yearsHtml;
+        }
+
+        var randomBtn = document.getElementById('random-refresh-btn');
+        if (randomBtn) {
+            randomBtn.addEventListener('click', shuffleRandomCards);
+        }
+
+        // Read more toggle (home page)
+        var readMoreBtn = document.getElementById('read-more-btn');
+        var introMore = document.getElementById('intro-more');
+        var readMoreLabels = {
+            more: { en: 'Read more about my PhD research and my passions ↓', zh: '阅读更多关于我的博士研究和兴趣爱好 ↓' },
+            less: { en: 'Show less ↑', zh: '收起 ↑' }
+        };
+        function updateReadMoreLabel() {
+            var expanded = introMore.classList.contains('visible');
+            readMoreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            readMoreBtn.textContent = readMoreLabels[expanded ? 'less' : 'more'][isZh ? 'zh' : 'en'];
+        }
+        readMoreBtn.addEventListener('click', function() {
+            introMore.classList.toggle('visible');
+            updateReadMoreLabel();
+        });
+
+        // Language toggle with persistence
+        var langBtn = document.getElementById('lang-toggle');
+        var langSpans = langBtn.querySelectorAll('span');
+
+        function applyLanguage(zh) {
+            isZh = zh;
+            document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+            langSpans[0].classList.toggle('lang-active', !isZh);
+            langSpans[1].classList.toggle('lang-active', isZh);
+            document.querySelectorAll('[data-zh]').forEach(function(el) {
+                if (isZh) {
+                    if (!el.getAttribute('data-en')) {
+                        el.setAttribute('data-en', el.innerHTML);
+                    }
+                    el.innerHTML = el.getAttribute('data-zh');
+                } else if (el.getAttribute('data-en')) {
                     el.innerHTML = el.getAttribute('data-en');
                 }
-            }
-        });
-        updateReadMoreLabel();
-    });
-
-    // Theme toggle
-    var themeBtn = document.getElementById('theme-toggle');
-
-    function getAutoTheme() {
-        var hour = new Date().getHours();
-        return (hour >= 19 || hour < 7) ? 'dark' : 'light';
-    }
-
-    function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    }
-
-    var userOverride = localStorage.getItem('theme-override');
-    if (userOverride) {
-        applyTheme(userOverride);
-    } else {
-        applyTheme(getAutoTheme());
-    }
-
-    themeBtn.addEventListener('click', function() {
-        var current = document.documentElement.getAttribute('data-theme');
-        var next = current === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        localStorage.setItem('theme-override', next);
-    });
-
-    // Re-check every minute to auto-switch if no manual override
-    setInterval(function() {
-        if (!localStorage.getItem('theme-override')) {
-            applyTheme(getAutoTheme());
+            });
+            updateReadMoreLabel();
+            renderNotesControls();
+            renderNotesBook();
+            shuffleRandomCards();
+            renderTimeline();
         }
-    }, 60000);
 
-    // Stat counter animation
-    function animateCounters() {
-        document.querySelectorAll('.stat-number[data-target]').forEach(function(el) {
-            var target = parseInt(el.getAttribute('data-target'));
-            var duration = 1200;
-            var start = 0;
-            var startTime = null;
-
-            function step(timestamp) {
-                if (!startTime) startTime = timestamp;
-                var progress = Math.min((timestamp - startTime) / duration, 1);
-                var eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = Math.floor(eased * target);
-                if (progress < 1) {
-                    requestAnimationFrame(step);
-                } else {
-                    el.textContent = target;
-                }
-            }
-            requestAnimationFrame(step);
+        langBtn.addEventListener('click', function() {
+            var nextZh = !isZh;
+            localStorage.setItem('lang-pref', nextZh ? 'zh' : 'en');
+            applyLanguage(nextZh);
         });
-    }
-    animateCounters();
+
+        // Theme toggle
+        var themeBtn = document.getElementById('theme-toggle');
+
+        function getAutoTheme() {
+            var hour = new Date().getHours();
+            return (hour >= 19 || hour < 7) ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        var userOverride = localStorage.getItem('theme-override');
+        applyTheme(userOverride || getAutoTheme());
+
+        themeBtn.addEventListener('click', function() {
+            var current = document.documentElement.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('theme-override', next);
+        });
+
+        setInterval(function() {
+            if (!localStorage.getItem('theme-override')) {
+                applyTheme(getAutoTheme());
+            }
+        }, 60000);
+
+        // Stat counter animation
+        function animateCounters() {
+            document.querySelectorAll('.stat-number[data-target]').forEach(function(el) {
+                var target = parseInt(el.getAttribute('data-target'), 10);
+                var duration = 1200;
+                var startTime = null;
+
+                function step(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    var progress = Math.min((timestamp - startTime) / duration, 1);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.floor(eased * target);
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.textContent = target;
+                    }
+                }
+                requestAnimationFrame(step);
+            });
+        }
+
+        var savedLang = localStorage.getItem('lang-pref');
+        applyLanguage(savedLang === 'zh');
+        applyHashFromLocation();
+        animateCounters();
+    })();
 </script>
 
 </body>

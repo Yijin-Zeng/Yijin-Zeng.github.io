@@ -1,0 +1,244 @@
+:root {
+    --text: #1a1a1a;
+    --text-secondary: #555;
+    --text-light: #888;
+    --bg: #fafaf8;
+    --border: #e8e8e4;
+    --link: #2563eb;
+    --code-bg: #f0f0ec;
+    --pre-bg: #1a1a1a;
+    --pre-text: #e8e8ed;
+    --tag-bg: #eef2ff;
+    --tag-text: #4338ca;
+}
+
+[data-theme="dark"] {
+    --text: #e8e8ed;
+    --text-secondary: #a8a8b3;
+    --text-light: #777;
+    --bg: #121212;
+    --border: #2a2a2e;
+    --link: #60a5fa;
+    --code-bg: #2a2a2e;
+    --pre-bg: #0a0a0a;
+    --pre-text: #e8e8ed;
+    --tag-bg: #1e293b;
+    --tag-text: #93c5fd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+
+.post {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 48px 24px 100px;
+}
+
+.post-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+}
+
+.post-back {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    display: inline-block;
+    transition: color 0.2s;
+}
+
+.post-back:hover {
+    color: var(--text);
+}
+
+.theme-toggle {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.theme-toggle:hover {
+    border-color: var(--link);
+    color: var(--link);
+}
+
+.post-header {
+    margin-bottom: 40px;
+}
+
+.post-title {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    margin-bottom: 12px;
+}
+
+.post-meta {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.post-meta .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    margin-left: 12px;
+}
+
+.post-meta .tag:first-child {
+    margin-left: 0;
+}
+
+.post-content h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 16px;
+}
+
+.post-content h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
+
+.post-content p {
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+}
+
+.post-content ul,
+.post-content ol {
+    margin-bottom: 16px;
+    padding-left: 24px;
+    color: var(--text-secondary);
+}
+
+.post-content li {
+    margin-bottom: 8px;
+    line-height: 1.8;
+}
+
+.post-content strong {
+    color: var(--text);
+}
+
+.post-content code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.post-content pre {
+    background: var(--pre-bg);
+    color: var(--pre-text);
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.post-content pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+.post-content blockquote {
+    border-left: 3px solid var(--link);
+    padding-left: 16px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.diagram {
+    margin: 24px 0;
+    text-align: center;
+}
+
+.diagram svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-content svg {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    height: auto;
+}
+
+[data-theme="dark"] .post-content svg {
+    background: #f5f5f2;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.katex-display {
+    margin: 20px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.post-content .katex {
+    color: var(--text);
+}
+
+@media (max-width: 600px) {
+    .post {
+        padding: 32px 18px 72px;
+    }
+
+    .post-title {
+        font-size: 1.6rem;
+    }
+}

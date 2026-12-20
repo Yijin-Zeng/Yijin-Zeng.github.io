@@ -4,140 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlashAttention - Yijin Zeng</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
-
-        :root {
-            --text: #1a1a1a;
-            --text-secondary: #666;
-            --text-light: #999;
-            --bg: #fafaf8;
-            --border: #e8e8e4;
-            --link: #2563eb;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', -apple-system, system-ui, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            font-size: 15px;
-        }
-
-        a { color: var(--link); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        .post {
-            max-width: 1350px;
-            margin: 0 auto;
-            padding: 60px 24px 100px;
-        }
-
-        .post-back {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-bottom: 40px;
-            display: inline-block;
-        }
-
-        .post-back:hover { color: var(--text); }
-
-        .post-header {
-            margin-bottom: 40px;
-        }
-
-        .post-title {
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: -0.3px;
-            margin-bottom: 12px;
-        }
-
-        .post-meta {
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
-
-        .post-meta .tag {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 500;
-            padding: 2px 10px;
-            border-radius: 4px;
-            background: #eef2ff;
-            color: #4338ca;
-            margin-left: 12px;
-        }
-
-        .post-content h2 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-top: 40px;
-            margin-bottom: 16px;
-        }
-
-        .post-content h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-top: 32px;
-            margin-bottom: 12px;
-        }
-
-        .post-content p {
-            margin-bottom: 16px;
-            color: var(--text-secondary);
-            line-height: 1.9;
-        }
-
-        .post-content ul, .post-content ol {
-            margin-bottom: 16px;
-            padding-left: 24px;
-            color: var(--text-secondary);
-        }
-
-        .post-content li {
-            margin-bottom: 8px;
-            line-height: 1.8;
-        }
-
-        .post-content code {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85em;
-            background: #f0f0ec;
-            padding: 2px 6px;
-            border-radius: 3px;
-        }
-
-        .post-content pre {
-            background: #1a1a1a;
-            color: #e8e8ed;
-            padding: 20px;
-            border-radius: 8px;
-            overflow-x: auto;
-            margin-bottom: 16px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            line-height: 1.6;
-        }
-
-        .post-content pre code {
-            background: none;
-            padding: 0;
-            color: inherit;
-        }
-
-        .post-content blockquote {
-            border-left: 3px solid var(--link);
-            padding-left: 16px;
-            margin-bottom: 16px;
-            color: var(--text-secondary);
-            font-style: italic;
-        }
-        .katex-display { margin: 20px 0; overflow-x: auto; overflow-y: hidden; }
-        .post-content .katex { color: var(--text); }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+    <link rel="stylesheet" href="../../post.css">
+    <script src="../../post.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
@@ -147,7 +19,7 @@
 <body>
 
 <article class="post">
-    <a href="../../../index.html" class="post-back">&larr; Back to home</a>
+    <a href="../../../index.html#notes" class="post-back">&larr; Back to notes</a>
 
     <header class="post-header">
         <h1 class="post-title">FlashAttention</h1>
@@ -159,8 +31,8 @@
     <div class="post-content">
         <p style="font-size: 0.9rem; color: var(--text-light, #999); margin-bottom: 24px;">A concise handwritten version of this note is available as a <a href="../../../notes/LLM/Architecture/FlashAttention.pdf">PDF</a>.</p>
         <p>FlashAttention is one of the many clever ideas that makes LLM more efficient and practical. 
-           Standard attention mechanism deal with the full $N \times N$ score matrix, where $N$ 
-           is the input length. When $N$ is large, this matrix become massive, 
+           Standard attention mechanism deals with the full $N \times N$ score matrix, where $N$ 
+           is the input length. When $N$ is large, this matrix becomes massive, 
            taking a huge space of HBM and making the inference
            slow.</p>
         <p>
@@ -168,7 +40,7 @@
            and time by reading and saving the full $N \times N$ score matrix from and to HBM, 
            but we can compute the exact same result of the attention layer 
            block by block without ever needing the full score matrix. To make this work, 
-           we need a trick to update softmax update online.</p>
+           we need a trick to update softmax online.</p>
 
 <h2>Standard Attention Recap</h2>
 <p>Recall that standard attention computes:</p>
@@ -288,11 +160,11 @@ r_1^{(i+1)} &= \frac{\sum_{j=1}^{it} \exp\!\left(q_1^T k_j/\sqrt{d} - s^{(i)}\ri
         <h2>Summary</h2>
         <p>During the above processes, we can see that</p>
         <ul>
-            <li>FlashAttention has the same computational time complexity as stanard attention ($O(N^2)$).</li>
-            <li>FlashAttention reduces the space (memory) complexity from $O(N^2)$ to $O(N)$ by avoding computing and storing the whole attention score matrix at once.</li>
+            <li>FlashAttention has the same computational time complexity as standard attention ($O(N^2)$).</li>
+            <li>FlashAttention reduces the space (memory) complexity from $O(N^2)$ to $O(N)$ by avoiding computing and storing the whole attention score matrix at once.</li>
         </ul>
-        Although FlashAttention has the same computational complexity as standard attention, it is normally 2-4$\times$ faster than standard attention. This 
-        is because it avoids move the attention score matrix back and forth between HBM and SRAM.
+        <p>Although FlashAttention has the same computational complexity as standard attention, it is normally 2-4$\times$ faster than standard attention. This 
+        is because it avoids moving the attention score matrix back and forth between HBM and SRAM.</p>
 
         <h2>References</h2>
         <ul>
